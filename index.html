@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0E6E65">
-<title>Puente · DIF Huixquilucan (prototipo)</title>
+<title>DIF Integra · Huixquilucan (prototipo)</title>
 <meta name="claude:search" content="Prototipo navegable de una app de orientación para personas con discapacidad y sus familias: escribes tu necesidad con tus palabras y recibes una ficha con el servicio, los papeles y la sede. Incluye un tablero de comunicación con dibujos, actividades de respiración y emociones, y modos celular, kiosco y promotor. Diseño verde azulado y ámbar, botones grandes y lectura en voz alta.">
 <!-- En claude.ai se usan las capacidades tts (voz de Claude) y dictation (dictado); fuera de Claude, la voz y el dictado del navegador. -->
 <script>window.FRAMED=(()=>{try{return window.self!==window.top}catch(e){return true}})();</script>
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 a{color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* ---------- Presenter shell ---------- */
+/* ---------- Vista de presentación ---------- */
 #shell{display:flex;height:100vh}
 #panel{width:300px;flex:none;background:#0E1F26;color:#DCE9E6;padding:22px 20px 28px;overflow:auto;border-right:1px solid #1C3540;font-size:14px;line-height:1.45}
 #panel h1{font-size:22px;margin:6px 0 2px;color:#fff;display:flex;align-items:center;gap:10px}
@@ -46,7 +46,7 @@ a{color:inherit}
 #device.phone::before{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:110px;height:28px;background:#0A0E10;border-radius:20px;z-index:20}
 #stage .stage-label{position:absolute;bottom:14px;left:0;right:0;text-align:center;color:#6F8E88;font-size:12.5px}
 
-/* bare (real phone / real kiosk) */
+/* sin marco (celular o kiosco reales) */
 body.bare #panel,body.bare .stage-label{display:none}
 body.bare #stage{background:#fff}
 body.bare #device{position:fixed;inset:0;width:100vw!important;height:100vh!important;height:100dvh!important;transform:none!important;padding:0!important;border-radius:0!important;box-shadow:none}
@@ -55,7 +55,7 @@ body.bare #app{border-radius:0!important}
 body.bare .phone .head{padding-top:14px}
 body.bare .phone .full .fbar{padding-top:14px}
 
-/* ---------- App tokens ---------- */
+/* ---------- Colores y medidas de la app ---------- */
 #app{
   --bg:#F3F7F6;--card:#fff;--ink:#14232B;--muted:#56686E;--line:#DFE8E6;
   --pri:#0E6E65;--pri-2:#12857A;--pri-ink:#fff;--pri-soft:#DDF1ED;
@@ -67,14 +67,11 @@ body.bare .phone .full .fbar{padding-top:14px}
 .kiosk #app{--base:19px;border-radius:6px}
 .promotor #app{--base:17px;border-radius:16px}
 #app.big{--fs:1.2}
-#app.hc{--bg:#000;--card:#000;--ink:#fff;--muted:#F1F1F1;--line:#fff;--pri:#FFE14D;--pri-2:#FFE14D;--pri-ink:#000;--pri-soft:#000;--acc:#FFE14D;--acc-soft:#000;--danger:#FF6B57;--danger-soft:#000;--ok:#7CFFB0}
-#app.hc .card,#app.hc .chip,#app.hc .need,#app.hc .picto,#app.hc .check,#app.hc .acts button,#app.hc .mini,#app.hc .tool{border:2px solid #fff!important;background:#000!important;box-shadow:none!important}
-#app.hc .need .ic,#app.hc .mi,#app.hc .f-ic,#app.hc .f-head{background:#000!important;border-color:#fff!important}
 
 .ai-app{display:grid;height:100%;grid-template-rows:auto auto 1fr auto;grid-template-columns:1fr;grid-template-areas:"promo" "head" "main" "nav"}
 .wide .ai-app{grid-template-columns:136px 1fr;grid-template-rows:auto auto 1fr;grid-template-areas:"promo promo" "head head" "nav main"}
 
-/* header */
+/* encabezado */
 .head{grid-area:head;background:var(--card);border-bottom:1px solid var(--line);padding:14px 16px 10px}
 .phone .head{padding-top:46px}
 .h-row{display:flex;align-items:center;gap:10px}
@@ -82,7 +79,6 @@ body.bare .phone .full .fbar{padding-top:14px}
 .brand b{font-size:1.25em;letter-spacing:-.01em;display:block;line-height:1.05}
 .brand small{display:block;color:var(--muted);font-size:.74em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sos{background:var(--danger);color:#fff;border-radius:999px;padding:.5em .9em;font-weight:700;font-size:.88em;display:flex;align-items:center;gap:6px;min-height:40px}
-#app.hc .sos{background:#FF6B57;color:#000}
 .end{background:var(--ink);color:var(--bg);border-radius:999px;padding:.5em .9em;font-weight:700;font-size:.88em;min-height:40px}
 .tools{display:flex;gap:6px;margin-top:10px}
 .tool{flex:1;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;border:1.5px solid var(--line);border-radius:12px;padding:.45em .3em;font-size:.8em;font-weight:700;color:var(--ink);background:var(--card);min-height:40px}
@@ -95,24 +91,23 @@ body.bare .phone .full .fbar{padding-top:14px}
 .wide .tools{margin:0;flex:none}
 .wide .tool{flex:none;padding:.45em .9em}
 
-/* promotor bar */
+/* barra del promotor */
 .promo-bar{grid-area:promo;background:#13262E;color:#E9F3F1;display:flex;align-items:center;gap:14px;padding:8px 22px;font-size:.85em}
 .promo-bar:empty{display:none}
 .promo-bar select{font:inherit;background:#1E3A44;color:#fff;border:1px solid #33535E;border-radius:8px;padding:4px 8px}
 .net{margin-left:auto;display:flex;align-items:center;gap:8px;background:#1E3A44;border-radius:999px;padding:5px 12px;font-weight:700}
 .net.off{background:#5A2A1E}
 
-/* nav */
+/* navegación */
 .nav{grid-area:nav;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--line);padding:6px 6px 14px}
 .phone .nav{padding-bottom:22px}
 .nav button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:14px;font-size:.78em;font-weight:700;color:var(--muted);min-height:56px}
 .nav .ni{font-size:1.55em;line-height:1}
 .nav button.on{color:var(--pri);background:var(--pri-soft)}
-#app.hc .nav button.on{color:#000;background:var(--pri)}
 .wide .nav{grid-template-columns:1fr;grid-auto-rows:min-content;gap:8px;border-top:0;border-right:1px solid var(--line);padding:16px 12px;align-content:start}
 .wide .nav button{min-height:88px;font-size:.82em}
 
-/* screen */
+/* pantalla */
 .screen{grid-area:main;overflow-y:auto;overflow-x:hidden;padding:18px 16px 28px;scroll-behavior:smooth}
 .wide .screen{padding:24px 28px 36px}
 .screen h1{font-size:1.6em;line-height:1.15;margin:.1em 0 .3em;letter-spacing:-.015em}
@@ -129,20 +124,18 @@ body.bare .phone .full .fbar{padding-top:14px}
 .btn.ghost{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
 .btn.block{width:100%}
 .back{color:var(--pri);font-weight:700;padding:6px 0;margin-bottom:8px;min-height:40px}
-#app.hc .back{color:#FFE14D}
 
-/* chips */
+/* filtros */
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
 .wide .chips.scroll{flex-wrap:wrap;margin:0;padding:0}
 .chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:.45em .85em;font-size:.88em;font-weight:700;white-space:nowrap;min-height:40px}
 .chip.on{background:var(--pri);border-color:var(--pri);color:var(--pri-ink)}
 
-/* home */
+/* inicio */
 .seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:12px}
 .seg button{flex:1;border-radius:12px;padding:.55em;font-weight:700;color:var(--muted);min-height:44px}
 .seg button.on{background:var(--pri-soft);color:var(--pri)}
-#app.hc .seg button.on{background:var(--pri);color:#000}
 .ask{padding:12px}
 .ask textarea{width:100%;border:0;resize:none;font:inherit;font-size:1.08em;color:var(--ink);background:transparent;outline:none;padding:6px 4px;min-height:3.4em}
 .ask textarea::placeholder{color:#8A9AA0}
@@ -171,10 +164,9 @@ body.bare .phone .full .fbar{padding-top:14px}
 .kiosk .needs{grid-template-columns:repeat(3,1fr)}
 .kiosk .home{grid-template-columns:.95fr 1.25fr}
 
-/* understand */
+/* esto entendí */
 .bubble{background:var(--pri);color:var(--pri-ink);border-radius:20px 20px 6px 20px;padding:12px 14px;margin:0 0 14px auto;max-width:88%;width:fit-content;font-size:1.02em}
 .ai-badge{display:inline-flex;align-items:center;gap:6px;background:var(--pri-soft);color:var(--pri);border-radius:999px;padding:.25em .7em;font-weight:700;font-size:.8em}
-#app.hc .ai-badge{background:#000;color:#FFE14D;border:1px solid #FFE14D}
 .facts{list-style:none;padding:0;margin:10px 0 12px;display:grid;gap:8px}
 .facts li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:12px;padding:.55em .7em}
 .facts li span{font-size:1.2em}
@@ -199,7 +191,6 @@ body.bare .phone .full .fbar{padding-top:14px}
 .f-head{background:var(--tone,#DDF1ED);border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center;margin-bottom:14px}
 .f-ic{width:64px;height:64px;flex:none;border-radius:18px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-size:2.1em}
 .f-head small{font-weight:700;color:#3C5157;font-size:.75em;letter-spacing:.03em}
-#app.hc .f-head small{color:#fff}
 .f-head h1{margin:.15em 0 .2em!important;font-size:1.35em!important}
 .f-para{margin:0;font-weight:700}
 .wide .f-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
@@ -230,11 +221,10 @@ body.bare .phone .full .fbar{padding-top:14px}
 .verif{font-size:.8em;color:var(--muted);text-align:center;margin:14px 0 0}
 .verif span{font-size:.92em}
 
-/* board */
+/* tablero */
 .strip{background:var(--card);border:2px solid var(--pri);border-radius:20px;padding:10px;min-height:104px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .strip .empty{color:var(--muted);padding:6px}
 .s-item{background:var(--pri-soft);border-radius:12px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;font-size:.78em;font-weight:700;min-width:58px}
-#app.hc .s-item{background:#000;border:1px solid #fff}
 .s-item span{font-size:2em;line-height:1.1}
 .s-text{width:100%;font-size:1.1em;font-weight:700;padding:4px 4px 0}
 .s-actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:6px;margin:10px 0 14px}
@@ -251,7 +241,7 @@ body.bare .phone .full .fbar{padding-top:14px}
 .foot-note{font-size:.78em;color:var(--muted);margin-top:14px}
 .wide .board{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
 
-/* discover */
+/* descubre */
 .d-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 16px}
 .d-tabs button{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:.55em .2em;font-weight:700;font-size:.78em;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:68px}
 .d-tabs button span{font-size:1.6em}
@@ -272,27 +262,50 @@ body.bare .phone .full .fbar{padding-top:14px}
 .emo-detail{display:flex;gap:14px;align-items:flex-start;margin-top:14px}
 .emo-detail .big{font-size:3.6em;line-height:1}
 .emo-detail ul{margin:.3em 0 .6em;padding-left:1.1em}
-.senas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wide .senas{grid-template-columns:repeat(3,1fr)}
-.sena{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:left}
-.vid{aspect-ratio:4/3;background:linear-gradient(135deg,#0E6E65,#13262E);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:.72em;text-align:center;padding:8px}
-.vid .play{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:1.6em}
-.sena .st{padding:8px 10px 10px}
-.sena b{display:block}
-.sena small{color:var(--muted);font-size:.8em}
+.game-hero{background:linear-gradient(140deg,#0E6E65,#0B3B3A);color:#fff;border-radius:22px;padding:18px 16px 16px;margin-bottom:12px;position:relative;overflow:hidden}
+.game-hero::after{content:"🤟";position:absolute;right:-6px;top:-10px;font-size:5.5em;opacity:.16;transform:rotate(-12deg)}
+.game-hero small{font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7em;opacity:.85}
+.game-hero h2{margin:.15em 0 .25em!important;font-size:1.45em;color:#fff}
+.game-hero p{margin:0 0 .7em;opacity:.92;font-size:.93em}
+.game-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.game-stats span{background:rgba(255,255,255,.14);border-radius:999px;padding:.25em .7em;font-size:.78em;font-weight:700}
+.game-hero .btn.primary{background:#F2A33A;color:#13262E;width:100%;font-size:1.05em}
+.game-hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35);width:100%;margin-top:8px;min-height:46px;font-size:.9em;text-decoration:none}
+.levels{display:grid;gap:8px}
+.wide .levels{grid-template-columns:1fr 1fr}
+.level{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.75em .8em}
+.level .ln{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:1.45em;background:var(--pri-soft)}
+.level b{display:block;line-height:1.2}
+.level small{display:block;color:var(--muted);font-size:.8em;margin-top:2px;line-height:1.3}
+.level .lt{font-size:.7em;font-weight:700;color:var(--pri);letter-spacing:.05em;text-transform:uppercase}
+.game-more{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.game-more button{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:.6em;font-weight:700;font-size:.88em;min-height:52px}
+.gameov{position:absolute;inset:0;z-index:65;background:var(--bg);display:flex;flex-direction:column;pointer-events:auto}
+.gameov .gbar{display:flex;gap:8px;align-items:center;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--line)}
+.gameov .gbar b{flex:1;font-size:.9em;line-height:1.2}
+.gameov .gbar .btn{min-height:44px;padding:.4em .8em;font-size:.88em;text-decoration:none}
+.gameov .gwrap{flex:1;position:relative;background:#fff}
+.gameov iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.gameov .gload{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#56686E;font-weight:700;padding:20px}
+.phone .gameov .gbar{padding-top:44px}
+body.bare .phone .gameov .gbar{padding-top:10px}
 .flips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wide .flips{grid-template-columns:repeat(3,1fr)}
-.flip{perspective:800px;min-height:150px}
-.flip-in{position:relative;width:100%;height:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
+.flip{perspective:1200px;min-height:150px}
+.flip.on{grid-column:1/-1}
+.flip-in{display:grid;width:100%;min-height:150px;transition:transform .5s;transform-style:preserve-3d}
 .flip.on .flip-in{transform:rotateY(180deg)}
-.face{position:absolute;inset:0;border-radius:18px;padding:12px;backface-visibility:hidden;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);text-align:left}
+.face{grid-area:1/1;position:relative;min-height:150px;border-radius:18px;padding:12px;backface-visibility:hidden;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);text-align:left}
 .face.front{justify-content:center;align-items:center;text-align:center}
 .face.front span{font-size:2.4em}
-.face.back{background:var(--card);transform:rotateY(180deg);font-size:.85em}
+.face.back{background:var(--card);transform:rotateY(180deg);font-size:.95em;line-height:1.45;padding:14px;color:var(--ink);font-weight:400;margin:0;min-height:150px}
+.face.back>b{font-weight:700;font-size:1.05em}
+.flip:not(.on) .face.back{max-height:150px;overflow:hidden;visibility:hidden}
+.face.back .why{color:var(--muted);font-size:.92em}
 .face.back .btn{min-height:40px;padding:.4em .7em;margin-top:auto;font-size:.95em}
 .calm{font-size:.82em;color:var(--muted);text-align:center;margin-top:12px}
 
-/* saved */
+/* mis fichas */
 .s-list{display:grid;gap:8px}
 .phase2{opacity:.92;border-style:dashed}
 .p2{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
@@ -306,7 +319,7 @@ body.bare .phone .full .fbar{padding-top:14px}
 .stat b{display:block;font-size:1.6em;color:var(--pri)}
 .stat small{color:var(--muted);font-size:.78em}
 
-/* overlays */
+/* ventanas encimadas */
 #ov{position:absolute;inset:0;z-index:50;pointer-events:none}
 .ov{position:absolute;inset:0;background:rgba(9,20,24,.55);display:flex;align-items:flex-end;justify-content:center;pointer-events:auto;animation:fade .18s}
 .wide .ov{align-items:center}
@@ -321,7 +334,6 @@ body.bare .phone .full .fbar{padding-top:14px}
 .cvida{background:var(--pri);color:var(--pri-ink)}
 .cdif{border:1.5px solid var(--line);color:var(--ink)}
 .full{position:absolute;inset:0;background:#fff;color:#111;display:flex;flex-direction:column;pointer-events:auto;z-index:60}
-#app.hc .full{background:#000;color:#FFE14D}
 .full .fbar{display:flex;gap:8px;padding:14px;justify-content:space-between}
 .phone .full .fbar{padding-top:46px}
 .full .fbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;gap:14px;transition:transform .4s}
@@ -330,7 +342,6 @@ body.bare .phone .full .fbar{padding-top:14px}
 .kiosk .full .ftext{font-size:3em}
 .full .fpics{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:3em}
 .full .fsub{font-size:1.05em;color:#555}
-#app.hc .full .fsub{color:#fff}
 .qr{display:grid;grid-template-columns:repeat(25,1fr);width:220px;height:220px;margin:12px auto;padding:10px;background:#fff;border-radius:12px;border:1px solid #ddd}
 .qr i{background:#fff}.qr i.k{background:#111}
 .attract{position:absolute;inset:0;z-index:70;pointer-events:auto;background:linear-gradient(150deg,#0E6E65,#0B3B3A 70%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;gap:16px;cursor:pointer}
@@ -342,7 +353,99 @@ body.bare .phone .full .fbar{padding-top:14px}
 .attract .feats span{background:rgba(255,255,255,.12);border-radius:999px;padding:.45em 1em;font-size:1em}
 .toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#13262E;color:#fff;padding:.7em 1.1em;border-radius:14px;font-weight:700;font-size:.9em;z-index:80;max-width:88%;text-align:center;animation:fade .2s;pointer-events:none}
 
-/* print */
+/* ---------- ¿A dónde voy?: colonia, sedes y ruta ---------- */
+.dv-intro{margin:12px 0 6px}
+.cp-h{margin:0 0 6px;line-height:1.35}
+.cp-zona{display:inline-block;margin:0;background:var(--acc-soft);color:#8A4B0B;border-radius:999px;padding:.2em .75em;font-size:.82em;font-weight:700}
+.colres{max-height:330px;overflow:auto;margin-top:8px;overscroll-behavior:contain;padding:2px 4px 4px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.colres h4{margin:10px 0 6px;font-size:.85em;color:var(--muted)}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.colres button{text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:.5em .7em;background:var(--card);min-height:48px;font-weight:700;font-size:.9em;line-height:1.2}
+.colres button:hover,.colres button:focus-visible{border-color:var(--pri);background:var(--pri-soft)}
+.colsel{display:flex;align-items:center;gap:8px;background:var(--pri-soft);border-radius:14px;padding:.45em .5em .45em .8em}
+.colsel span{flex:1}
+.sx{border:1.5px solid var(--line);border-radius:16px;margin-top:8px;overflow:hidden;background:var(--card)}
+.sx.on{border-color:var(--pri);box-shadow:0 0 0 3px var(--pri-soft)}
+.sx-h{width:100%;display:flex;gap:10px;align-items:flex-start;text-align:left;padding:.7em .75em}
+.sx-n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri-soft);color:var(--pri);font-weight:700;display:grid;place-items:center}
+.sx.on .sx-n{background:var(--pri);color:var(--pri-ink)}
+.sx-t{flex:1;min-width:0}
+.sx-t b{display:block;line-height:1.25}
+.sx-t small{color:var(--muted);font-size:.82em}
+.sx-b{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.sx-b .badge{margin-left:0}
+.badge.km{background:var(--pri-soft);color:var(--pri)}
+.radio{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:4px}
+.sx.on .radio{border:7px solid var(--pri)}
+.sx-d{padding:.2em .8em .9em;border-top:1px dashed var(--line)}
+.sx-d .note{margin-top:.6em}
+.route{background:var(--bg);border-radius:14px;padding:.8em;margin-top:12px}
+.route h3{font-size:1em;margin:0 0 .3em}
+.route p{margin:.3em 0}
+.rsteps{margin:.5em 0;padding-left:1.2em;display:grid;gap:4px;font-size:.92em}
+.rbtns{display:grid;gap:8px;margin-top:10px}
+.rbtns a{text-decoration:none;text-align:center}
+.mapa{width:100%;height:auto;max-height:280px;display:block;background:var(--bg);border-radius:14px;margin:4px 0}
+.mapa .cols path{fill:#DCE7E4;stroke:#fff;stroke-width:3}
+.mapa .cols path.fuera{fill:#EEF2F1}
+.mapa .cols path.me{fill:#F9D9A8;stroke:#E08A1E;stroke-width:6}
+.mapa .ln{stroke:var(--pri);stroke-width:9;stroke-dasharray:22 16;fill:none}
+.mapa .pin{cursor:pointer}
+.mapa .pin circle{fill:#fff;stroke:var(--pri);stroke-width:9}
+.mapa .pin text,.mapa .home text{font:700 44px 'Atkinson Hyperlegible',sans-serif;fill:var(--pri);text-anchor:middle;dominant-baseline:central}
+.mapa .pin.on circle{fill:var(--pri)}
+.mapa .pin.on text{fill:var(--pri-ink)}
+.mapa .home circle{fill:#E08A1E;stroke:#fff;stroke-width:7}
+.mapa .home text{fill:#8A4B0B;font-size:46px;paint-order:stroke;stroke:#fff;stroke-width:8px}
+.legend{font-size:.78em;color:var(--muted);display:flex;gap:4px 12px;flex-wrap:wrap;margin-bottom:4px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;vertical-align:-1px;margin-right:3px}
+.legend .lg-h{background:#E08A1E}.legend .lg-p{border:2.5px solid var(--pri);background:#fff}.legend .lg-l{width:16px;height:0;border-radius:0;border-top:2.5px dashed var(--pri);vertical-align:3px}
+
+.guia{background:var(--card);border:1.5px solid var(--pri);border-radius:14px;padding:.75em .8em;margin:10px 0}
+.guia.none{border-style:dashed;border-color:var(--line)}
+.guia h3{font-size:.98em;margin:0 0 .35em}
+.gsteps{margin:.3em 0 .5em;padding-left:1.3em;display:grid;gap:7px;font-size:.93em;line-height:1.45}
+.gsteps .warn{display:block;color:#8A3B12;font-size:.92em;margin-top:2px}
+.cb{display:block;width:fit-content;max-width:100%;margin:4px 0 2px;font-size:1.05em;background:#FFF1C2;color:#5A3E00;border:1px solid #E8BE3A;border-radius:8px;padding:.05em .45em;font-weight:700;white-space:normal}
+.gmeta{margin:.3em 0;font-size:.9em}
+.gof{margin:.5em 0;font-size:.88em;background:var(--pri-soft);border-radius:10px;padding:.5em .65em}
+.gof small{color:var(--muted)}
+.warnbox{background:#FDE7DC!important;border-radius:10px;padding:.5em .65em}
+.guia .btn{margin-top:6px;min-height:48px}
+.badge.gu{background:#FFF1C2;color:#5A3E00}
+
+/* ---------- Modo noche: azul verdoso profundo, tarjetas un poco más claras, el mismo verde de la marca más luminoso ---------- */
+#app.night{color-scheme:dark;
+  --bg:#0F1A1E;--card:#172429;--ink:#E7EFED;--muted:#9DB0AD;--line:#2A3B41;
+  --pri:#4CC2B2;--pri-2:#6BD3C4;--pri-ink:#062320;--pri-soft:#173B38;
+  --acc:#F2B25C;--acc-soft:#3A2C17;--danger:#F07C63;--danger-soft:#3E211B;--ok:#5DCB8F}
+#app.night .card,#app.night .need{box-shadow:0 1px 2px rgba(0,0,0,.3),0 8px 22px rgba(0,0,0,.25)}
+#app.night .sos,#app.night .c911,#app.night .mic.on{background:#D2462B;color:#fff}
+#app.night .ask textarea::placeholder{color:#7F9590}
+#app.night .promo{background:linear-gradient(120deg,#2E2516,#22231C);border-color:#4A3B22}
+#app.night .f-ic{background:rgba(255,255,255,.08)}
+#app.night .f-head small{color:var(--muted)}
+#app.night .check .box{border-color:#4B6066}
+#app.night .check.on{background:#163427;border-color:#2F7A52}
+#app.night .warn,#app.night .gsteps .warn{color:#F0A070}
+#app.night .badge,#app.night .cp-zona{color:#F5C98A}
+#app.night .badge.g{background:#163427;color:#7FD9A6}
+#app.night .cb,#app.night .badge.gu{background:#3A2F12;color:#FFD98A;border-color:#6B5520}
+#app.night .warnbox{background:#3E2419!important}
+#app.night .full{background:var(--bg);color:var(--ink)}
+#app.night .full .fsub{color:var(--muted)}
+#app.night .toast{background:#E7EFED;color:#0F1A1E}
+#app.night .mapa .cols path{fill:#24363C;stroke:#0F1A1E}
+#app.night .mapa .cols path.fuera{fill:#1A292E}
+#app.night .mapa .cols path.me{fill:#5A3D17;stroke:#F2B25C}
+#app.night .mapa .pin circle{fill:var(--card)}
+#app.night .mapa .pin.on circle{fill:var(--pri)}
+#app.night .mapa .home circle{stroke:var(--card)}
+#app.night .mapa .home text{fill:#F5C98A;stroke:var(--bg)}
+#app.night .legend .lg-p{background:var(--card)}
+#app.night .face{border-color:var(--line)}
+
+/* impresión */
 #printArea{display:none}
 @media print{
   body{background:#fff;overflow:visible}
@@ -358,8 +461,9 @@ body.bare .phone .full .fbar{padding-top:14px}
 <div id="shell">
   <aside id="panel" aria-label="Panel de presentación">
     <div class="tag">Hackathon IA UTEL · DIF Huixquilucan</div>
-    <h1><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#12857A"/><path d="M7 28 Q20 8 33 28" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M6 28h28" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M13.5 28v-5.5M20 28v-8.5M26.5 28v-5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="10" r="3.4" fill="#F2A33A"/></svg>Puente</h1>
+    <h1><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#12857A"/><path d="M7 28 Q20 8 33 28" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M6 28h28" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M13.5 28v-5.5M20 28v-8.5M26.5 28v-5.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="31" cy="10" r="3.4" fill="#F2A33A"/></svg>DIF Integra</h1>
     <p>Prototipo navegable. Una sola app web que se usa en tres formatos.</p>
+    <p class="p-def" style="margin-top:10px"><b>Sedes reales del DIF Huixquilucan.</b> En “¿A dónde voy?” eliges tu colonia de una lista (por ahora, solo las de la zona alta) y la app te muestra todas las sedes que dan el servicio, la más cercana, qué combi tomar y la ruta en transporte público.</p>
 
     <h2>Formato</h2>
     <div class="p-modes">
@@ -372,6 +476,7 @@ body.bare .phone .full .fbar{padding-top:14px}
     <button class="p-case" data-case="0"><b>Mateo, 4 años</b><small>“Mi niño tiene 4 años y no habla”: la IA entiende y pregunta antes de decidir</small></button>
     <button class="p-case" data-case="1"><b>Don Ernesto, 68 años</b><small>“Mi papá ya no oye bien y en la ventanilla no le entienden”</small></button>
     <button class="p-case" data-case="2"><b>Lupita, cuidadora</b><small>“Ya estoy muy cansada de cuidar a mi hija”</small></button>
+    <button class="p-case" data-case="4"><b>Sofía, 8 meses</b><small>“Mi bebé de 8 meses no gatea”: estimulación temprana en 9 sedes, la más cercana a tu colonia</small></button>
     <button class="p-case" data-case="3"><b>Consulta ambigua</b><small>“Necesito un apoyo”: fallo controlado, pregunta y deriva a una persona</small></button>
 
     <h2>Definición</h2>
@@ -382,7 +487,7 @@ body.bare .phone .full .fbar{padding-top:14px}
 
     <h2>Probar fuera de la maqueta</h2>
     <p>En un celular, la app se abre a pantalla completa sin marco. Para un kiosco real, agrega <code>?modo=kiosco&amp;solo=1</code> al final de la dirección.</p>
-    <p class="foot">Sedes, teléfonos, folios y personas son ficticios. Los pictogramas se muestran con emoji; en el piloto se usarán los de ARASAAC.</p>
+    <p class="foot">Sedes, direcciones, horarios, teléfonos y costos son reales: portal oficial del DIF Huixquilucan y cédulas REMTYS 2026, consultados el 08/12/2026. Los tiempos de traslado son estimados. Folios y personas son ficticios. Los pictogramas se muestran con emoji; en el piloto se usarán los de ARASAAC.</p>
   </aside>
   <main id="stage">
     <div id="wrap"><div id="device" class="phone"><div id="app"></div></div></div>
@@ -392,91 +497,149 @@ body.bare .phone .full .fbar{padding-top:14px}
 <div id="printArea"></div>
 
 <script>
-/* ================== DATOS (catálogo curado, ficticio) ================== */
+/* ================== DATOS REALES DE SEDES ==================
+   Fuente: portal oficial del DIF Huixquilucan (portal.difhuixquilucan.gob.mx: /cris, /uris, /rosa-mistica,
+   /apoyos-a-la-comunidad, /ubicaciones, /directorio) y cédulas de trámites y servicios (REMTYS 2026).
+   Consultado el 08/12/2026. Los servicios con datos distintos por sede se ajustan con SV[id].ov. */
+const H_DIF='Lunes a jueves de 9:00 a 17:00 · Viernes de 9:00 a 15:00';
+const H_CDC='Lunes a jueves de 9:00 a 16:00 · Viernes de 9:00 a 14:00';
+const T_PSI='55 1667 5078';
+const DIF_A='Carretera Huixquilucan–San Ramón No. 66, San Juan Bautista, Cabecera Municipal';
+const DIF_LL=[19.364927,-99.342081];
+const DIF_REF='la Cabecera Municipal (San Juan Bautista), sobre la carretera Huixquilucan–San Ramón';
+const CDC_C='Centro de Desarrollo Comunitario (CDC)';
 const SEDES={
-  cris:{n:'CRIS · Centro de Rehabilitación e Integración Social',z:'Centro',a:'Av. Demostración 300, Col. Centro',h:'Lunes a viernes · 8:00 a 16:00',t:'55 0000 0300',m:'Rampa · Baño adaptado · Intérprete de LSM martes y jueves'},
-  centro:{n:'Oficinas centrales del DIF',z:'Centro',a:'Calle Ejemplo 45, Col. Centro',h:'Lunes a viernes · 9:00 a 15:00',t:'55 0000 0100',m:'Rampa · Ventanilla preferente'},
-  norte:{n:'Centro Comunitario Zona Norte',z:'Norte',a:'Camino Ficticio 12, Zona Norte',h:'Lunes a viernes · 9:00 a 14:00',t:'55 0000 0101',m:'Planta baja · Promotores en colonias cercanas'},
-  sur:{n:'Centro Comunitario Zona Sur',z:'Sur',a:'Av. Muestra 88, Zona Sur',h:'Lunes a sábado · 9:00 a 14:00',t:'55 0000 0102',m:'Planta baja · Estacionamiento'}
+  cris:{n:'CRIS · Centro de Rehabilitación e Integración Social',c:'Complejo DIF Central (Rosa Mística)',a:DIF_A,h:H_DIF,t:'55 8284 2401',t2:'55 8284 2341',ll:DIF_LL,ref:DIF_REF},
+  uris:{n:'URIS San Fernando · Unidad de Rehabilitación e Integración Social',c:'Dentro del CDC San Fernando',a:'Av. San Fernando s/n, Col. San Fernando, C.P. 52765',h:H_DIF,t:'55 2127 9211',ll:[19.381453,-99.284704],ref:'la Av. San Fernando, en la colonia San Fernando (CDC San Fernando)'},
+  rosa:{n:'Centro Rosa Mística',c:'Complejo DIF Central',a:DIF_A,h:'Lunes a jueves de 8:00 a 16:00 · Viernes de 8:00 a 15:00',t:'55 8284 1740',ext:'ext. 115',ll:DIF_LL,ref:DIF_REF},
+  apoyos:{n:'Trabajo Social · Apoyos funcionales y movilidad',c:'Complejo DIF Central (Rosa Mística)',a:DIF_A,h:H_DIF,t:'55 8284 1740',ext:'(pide Trabajo Social)',ll:DIF_LL,ref:DIF_REF},
+  dad:{n:'Dirección de Atención a la Discapacidad',c:'Complejo DIF Central · Módulo de captación y registro',a:DIF_A,h:H_DIF,t:'55 1667 5423',ll:DIF_LL,ref:DIF_REF},
+  hielo:{n:'CDC El Hielo',c:CDC_C,a:'Calle Volcán Xitle s/n, Col. El Hielo',h:H_CDC,t:'55 9688 9298',ll:[19.426446,-99.353164],ref:'la calle Volcán Xitle, en la colonia El Hielo'},
+  monton:{n:'CDC Montón Cuarteles',c:CDC_C,a:'Paseo Huixquilucan Mz. 6 Lt. 7, Col. Montón Cuarteles',h:H_CDC,t:'55 3605 0889',ll:[19.408123,-99.278656],ref:'Paseo Huixquilucan, en la colonia Montón Cuarteles'},
+  magdalena:{n:'CDC Magdalena Chichicaspa',c:CDC_C,a:'Barrio El Calvario 14, Azucena y Las Flores s/n, La Magdalena Chichicaspa, C.P. 52773',h:H_CDC,t:'55 5811 6057',ll:[19.412198,-99.322697],ref:'el Barrio El Calvario, en La Magdalena Chichicaspa'},
+  unidad:{n:'CDC La Unidad',c:CDC_C,a:'C. Francisco I. Madero Lt. 6 Mz. 90, Av. Solidaridad, Col. La Unidad, C.P. 52776',h:H_CDC,t:'55 1710 6025',ll:[19.419027,-99.274993],ref:'la Av. Solidaridad, en la colonia La Unidad'},
+  guarda:{n:'CDC El Guarda',c:CDC_C,a:'Calle La Gama s/n, Col. El Guarda',h:H_CDC,t:'55 2462 7131',ll:[19.413111,-99.382508],ref:'la calle La Gama, en la colonia El Guarda'},
+  palosolo:{n:'Centro Médico Palo Solo',c:'Sede de talleres de estimulación temprana',a:'Calle Las Minas 24, Col. Palo Solo',h:H_CDC,t:T_PSI,ll:null,q:'Calle Las Minas 24, Palo Solo, Huixquilucan, Estado de México',ref:'la calle Las Minas, en la colonia Palo Solo',pc:'📍 Ubicación por confirmar'},
+  lamesa:{n:'DIF La Mesa',c:'Sede de talleres de estimulación temprana',a:'Dirección por confirmar: llama antes de ir',h:H_CDC,t:T_PSI,ll:null,pc:'📍 Dirección por confirmar'}
 };
+const VAL_CRIS='Consulta de valoración: lunes a jueves de 8:00 a 16:00 y viernes de 8:00 a 15:00.';
+const VAL_URIS='La consulta de valoración aquí es solo los martes, de 8:00 a 16:00. Las terapias son de lunes a viernes.';
+const REQ_ADULTO=['INE (2 copias)','CURP actualizada (2 copias)','Acta de nacimiento','Comprobante de domicilio (de menos de 3 meses)'];
+const REQ_MENOR=['Acta de nacimiento del niño o niña','CURP del niño o niña','INE de mamá, papá o tutor (2 copias)','CURP de mamá, papá o tutor (2 copias)','Comprobante de domicilio (de menos de 3 meses)'];
+const ET_DIA=d=>({nota:`Taller de estimulación temprana: ${d}. Pide el horario según la edad de tu bebé.`});
 const SV={
-  lenguaje:{icon:'🗣️',card:'Habla y lenguaje',sub:'No habla, habla poco o no se le entiende',title:'Valoración del desarrollo y lenguaje',tema:'Habla y desarrollo infantil',tags:['lenguaje','autismo','intelectual'],color:'#FFE6CF',
-    que:'Un equipo revisa cómo habla, juega y se relaciona tu niño o niña, y te dice qué terapia necesita.',
+  lenguaje:{icon:'🗣️',card:'Habla y lenguaje',sub:'No habla, habla poco o no se le entiende',title:'Valoración del desarrollo y terapia de lenguaje',tema:'Habla y desarrollo infantil',tags:['lenguaje','autismo','intelectual'],color:'#FFE6CF',
+    que:'Un médico del CRIS o de la URIS revisa cómo habla, juega y se relaciona tu niño o niña, y le da un plan de terapia de lenguaje.',
     why:'Mientras antes se revise, más ayuda la terapia. La valoración no tiene que esperar a un diagnóstico.',
-    pasos:['Ve al CRIS con los papeles de la lista.','En recepción pide una “valoración de lenguaje”.','Te dan fecha para la valoración y después para la terapia.'],
-    req:['Acta de nacimiento del niño o niña','CURP del niño o niña','INE de mamá, papá o tutor','Comprobante de domicilio (de menos de 3 meses)'],
-    sedes:['cris'],costo:'Cuota baja según estudio socioeconómico',tiempo:'Valoración: 1 a 2 semanas'},
+    pasos:['Elige la sede que te quede mejor y llama para confirmar el día de consulta.','Ve con los papeles y pide una “consulta de valoración” para terapia de lenguaje.','El médico te da el plan y tus horarios de terapia.'],
+    req:REQ_MENOR,sedes:['cris','uris'],ov:{cris:{nota:'Terapia de lenguaje, comunicación alternativa y deglución. '+VAL_CRIS},uris:{nota:VAL_URIS}},
+    costo:'Consulta de valoración: $200 · Terapia: $90 por sesión',tiempo:'Te dan fecha al llegar. Llama antes para confirmar.'},
+  estimulacion:{icon:'🧸',card:'Estimulación temprana',sub:'Bebés y peques de 45 días a 4 años',title:'Estimulación temprana',tema:'Desarrollo de bebés y niños pequeños',tags:['lenguaje','motriz','intelectual','autismo'],color:'#FFF0D6',
+    que:'Talleres de 1 hora en los que juegas con tu bebé, guiados por una especialista, para que avance en 4 áreas: pensar, moverse, convivir y hablar.',
+    why:'En los primeros años es cuando más aprende el cerebro. No necesitas un diagnóstico para ir. No es guardería: vas con tu bebé a cada sesión.',
+    pasos:['Elige el centro que te quede más cerca y llama para preguntar el día del taller.','Ve con tu bebé y tus papeles para inscribirlo.','Te dan el horario según su edad. Vas con él o ella a cada taller.'],
+    req:['CURP del niño o niña','INE de mamá, papá o tutor (con domicilio en Huixquilucan)'],
+    sedes:['hielo','monton','uris','magdalena','unidad','guarda','cris','palosolo','lamesa'],
+    ov:{hielo:ET_DIA('martes'),monton:ET_DIA('jueves'),magdalena:ET_DIA('lunes y jueves'),unidad:ET_DIA('viernes'),
+      guarda:{nota:'Taller de estimulación temprana: lunes. El archivo oficial también menciona miércoles y jueves: confirma por teléfono.'},
+      uris:{h:H_CDC,t:'55 5815 2430',ext:'',t2:'',nota:'Taller de estimulación temprana: miércoles, en el CDC San Fernando. Pide el horario según la edad de tu bebé.'},
+      cris:{n:'CRIS · Estimulación múltiple temprana (clínica)',nota:'Para bebés con riesgo o diagnóstico de discapacidad o retraso del desarrollo. Aquí no es taller: es terapia dentro de un plan de rehabilitación. Consulta de valoración $200 y terapia $90.'},
+      palosolo:{nota:'Sede de talleres según la cédula oficial; aún no aparece en el mapa. Llama a Atención Psicológica para confirmar el día y el lugar.'},
+      lamesa:{nota:'Sede de talleres según la cédula oficial, sin dirección publicada. Llama a Atención Psicológica para confirmar.'}},
+    costo:'Taller: $120 · En el CRIS: consulta $200 y terapia $90',tiempo:'Inscripción en el centro. Atiende de los 45 días a los 4 años.'},
   rehab:{icon:'🦵',card:'Terapia física',sub:'Caminar, moverse, rehabilitación',title:'Terapia física y rehabilitación',tema:'Movilidad y rehabilitación',tags:['motriz'],color:'#D9F1EC',
-    que:'Terapia para recuperar o mejorar el movimiento después de un accidente, una embolia o por una discapacidad motriz.',
+    que:'Terapia para recuperar o mejorar el movimiento después de un accidente, una embolia o por una discapacidad motriz. Incluye hidroterapia, electroterapia y mecanoterapia.',
     why:'La terapia física ayuda a moverse con más seguridad y evita que el problema empeore.',
-    pasos:['Pide a tu médico una hoja de referencia o receta.','Lleva los papeles a la sede más cercana.','Te hacen una valoración y te dan tu horario de terapia.'],
-    req:['Hoja de referencia o receta médica','CURP','INE (o la de tu familiar responsable)','Comprobante de domicilio'],
-    sedes:['cris','norte','sur'],costo:'Cuota baja según estudio socioeconómico',tiempo:'Primera cita: 1 a 3 semanas'},
-  audicion:{icon:'👂',card:'Oír y señas (LSM)',sub:'No oye bien, aparatos, intérprete',title:'Audición, aparatos auditivos y LSM',tema:'Audición y comunicación',tags:['auditiva','lenguaje'],color:'#E1EAFF',
-    que:'Revisan qué tan bien escucha la persona. Te orientan sobre aparatos para oír y sobre clases o intérprete de Lengua de Señas Mexicana.',
+    pasos:['Elige la sede y llama para confirmar el día de la consulta de valoración.','Lleva tus papeles y la hoja de tu médico, si tienes.','El médico te valora y te da tu horario de terapia.'],
+    req:[...REQ_ADULTO,'Hoja de referencia o receta médica, si tienes'],sedes:['cris','uris'],ov:{cris:{nota:VAL_CRIS},uris:{nota:VAL_URIS}},
+    costo:'Consulta de valoración: $200 · Terapia: $90 por sesión',tiempo:'Te dan fecha al llegar. Llama antes para confirmar.'},
+  audicion:{icon:'👂',card:'Oír y comunicarse',sub:'No oye bien, habla, señas',title:'Valoración de audición y comunicación',tema:'Audición y comunicación',tags:['auditiva','lenguaje'],color:'#E1EAFF',
+    que:'En la consulta de valoración revisan a la persona y le dan terapia de lenguaje o comunicación alternativa. Si necesita un estudio de audición o un aparato, te dicen a dónde ir.',
     why:'Si alguien no oye bien, todo cuesta más: hablar, aprender y hacer trámites. Hay apoyo para eso.',
-    pasos:['Ve al CRIS (hay intérprete de LSM martes y jueves).','Pide una “valoración de audición”.','Te dicen si necesita aparato, terapia o clases de LSM.'],
-    req:['CURP de la persona','INE (o la del tutor)','Comprobante de domicilio','Estudios de audición previos, si tienes'],
-    sedes:['cris'],costo:'Valoración con cuota baja · Aparatos con estudio socioeconómico',tiempo:'Valoración: 1 a 2 semanas'},
-  vision:{icon:'👁️',card:'Ver mejor',sub:'Baja visión, bastón, braille',title:'Baja visión y movilidad',tema:'Visión',tags:['visual'],color:'#F1E4FF',
-    que:'Orientación para personas que ven poco o nada: moverse con bastón, aprender braille y usar el celular con lector de voz.',
+    pasos:['Elige la sede y llama para confirmar el día de la consulta.','Pide una “consulta de valoración” y di que es por audición.','Te dicen qué terapia le toca o a dónde canalizarlo para estudios.'],
+    req:[...REQ_ADULTO,'Estudios de audición previos, si tienes'],sedes:['cris','uris'],
+    ov:{cris:{nota:'El DIF no publica servicio de estudios de audición ni de aparatos auditivos: en la valoración te canalizan. '+VAL_CRIS},uris:{nota:VAL_URIS}},
+    costo:'Consulta de valoración: $200 · Terapia: $90 por sesión',tiempo:'Te dan fecha al llegar. Llama antes para confirmar.'},
+  vision:{icon:'👁️',card:'Ver mejor',sub:'Baja visión, bastón, braille',title:'Baja visión: braille y bastón',tema:'Visión',tags:['visual'],color:'#F1E4FF',
+    que:'Taller de braille y terapia ocupacional en el CRIS. Trabajo Social entrega bastones para personas con baja visión.',
     why:'Con entrenamiento y las herramientas correctas se gana mucha independencia.',
-    pasos:['Ve al CRIS con tus papeles.','Pide “orientación y movilidad”.','Te asignan un horario de entrenamiento.'],
-    req:['CURP','INE (o la del tutor)','Comprobante de domicilio','Nota del oftalmólogo, si tienes'],
-    sedes:['cris'],costo:'Sin costo en orientación inicial',tiempo:'Primera cita: 1 a 2 semanas'},
-  credencial:{icon:'🪪',card:'Credencial',sub:'Credencial de discapacidad y descuentos',title:'Credencial de discapacidad',tema:'Trámite de credencial',tags:['auditiva','lenguaje','motriz','visual','intelectual','autismo','psicosocial'],color:'#FFF1C2',
-    que:'Credencial que acredita la discapacidad. Sirve para descuentos, transporte y atención preferente.',
-    why:'Con la credencial es más fácil pedir otros apoyos y tener atención preferente.',
-    pasos:['Pide el certificado médico de discapacidad en tu centro de salud.','Lleva todos los papeles a las oficinas centrales del DIF.','Te avisan cuándo pasar por ella.'],
-    req:['Certificado médico de discapacidad','CURP','2 fotos tamaño infantil','INE (o la del tutor)','Comprobante de domicilio'],
-    sedes:['centro'],costo:'Sin costo',tiempo:'Entrega: 2 a 4 semanas'},
+    pasos:['Elige qué necesitas: taller y terapia (CRIS) o bastón (Trabajo Social).','Ve con tus papeles al Complejo DIF Central.','Te dan horario de taller o te hacen el estudio para el bastón.'],
+    req:[...REQ_ADULTO,'Nota del oftalmólogo, si tienes'],sedes:['cris','apoyos'],
+    ov:{cris:{nota:'Taller de braille, computación y terapia ocupacional. '+VAL_CRIS},apoyos:{nota:'Bastones para personas con baja visión, sin costo, después de un estudio de Trabajo Social.'}},
+    costo:'Bastón: sin costo · Consulta en el CRIS: $200',tiempo:'Llama antes para confirmar.'},
+  credencial:{icon:'🪪',card:'Credencial',sub:'Certificado y credencial de discapacidad',title:'Certificado y credencial de discapacidad',tema:'Trámite de credencial',tags:['auditiva','lenguaje','motriz','visual','intelectual','autismo','psicosocial'],color:'#FFF1C2',
+    que:'El médico del DIF valora a la persona y le da el certificado de discapacidad. Con él se tramita la credencial, que sirve para descuentos y atención preferente.',
+    why:'Con el certificado es más fácil pedir otros apoyos, como la Tarjeta para Personas con Discapacidad.',
+    pasos:['Ve al CRIS o a la URIS y pide la consulta para el certificado de discapacidad.','El médico valora a la persona y te da el certificado.','Con el certificado, pide la credencial en el CRIS.'],
+    req:[...REQ_ADULTO,'2 fotos tamaño infantil'],sedes:['cris','uris'],
+    ov:{cris:{nota:'Aquí se dan el certificado y la credencial. '+VAL_CRIS},uris:{nota:'Aquí te dan el certificado de discapacidad. '+VAL_URIS}},
+    costo:'Credencial: sin costo · Consulta para el certificado: $200',tiempo:'Pregunta la fecha de entrega en la sede.'},
   ayudas:{icon:'🦽',card:'Sillas y aparatos',sub:'Silla de ruedas, andadera, bastón',title:'Aparatos y ayudas funcionales',tema:'Aparatos de apoyo',tags:['motriz','visual'],color:'#DDF0FF',
-    que:'Apoyo para conseguir silla de ruedas, andadera, bastón, muletas u otros aparatos.',
-    why:'El aparato correcto da seguridad y evita caídas. Trabajo social revisa tu caso para darte el apoyo.',
-    pasos:['Pide a tu médico una receta que diga qué aparato necesitas.','Ve a la sede con tus papeles.','Trabajo social hace un estudio y te dice cuándo te lo entregan.'],
-    req:['Receta médica que indique el aparato','CURP','INE','Comprobante de domicilio'],
-    sedes:['centro','norte','sur'],costo:'Según estudio socioeconómico (puede ser sin costo)',tiempo:'Depende de existencias'},
-  escuela:{icon:'🎒',card:'Escuela',sub:'Inscripción, apoyo para aprender',title:'Orientación para inclusión escolar',tema:'Escuela',tags:['intelectual','autismo','lenguaje','auditiva','visual','motriz'],color:'#FFE1EA',
-    que:'Te orientan si la escuela no quiere recibir a tu hijo o hija o si necesita apoyo para aprender.',
-    why:'Todas las niñas y niños tienen derecho a estudiar. Te ayudamos a hablar con la escuela.',
-    pasos:['Agenda una orientación en las oficinas centrales.','Lleva las boletas o reportes que tengas.','Te acompañan a hablar con la escuela si hace falta.'],
-    req:['CURP del niño o niña','Boleta o reporte escolar, si tienes','INE del tutor'],
-    sedes:['centro'],costo:'Sin costo',tiempo:'Cita: 1 semana'},
-  trabajo:{icon:'💼',card:'Trabajo y cursos',sub:'Capacitación y empleo',title:'Capacitación y vinculación laboral',tema:'Trabajo',tags:['auditiva','motriz','visual','intelectual','psicosocial','autismo'],color:'#E4F4D6',
-    que:'Cursos de oficios y ayuda para encontrar empresas que contratan a personas TCD.',
+    que:'Entrega gratuita de sillas de ruedas, andaderas, muletas y bastones (sencillos, de 4 puntos y para baja visión).',
+    why:'El aparato correcto da seguridad y evita caídas. Trabajo Social revisa tu caso para darte el apoyo.',
+    pasos:['Pide a tu médico una receta que diga qué aparato necesitas.','Ve a Trabajo Social en el Complejo DIF Central con tus papeles.','Te hacen un estudio socioeconómico y te dicen cuándo te lo entregan.'],
+    req:['Receta médica que indique el aparato',...REQ_ADULTO],sedes:['apoyos'],
+    costo:'Sin costo (con estudio socioeconómico)',tiempo:'Depende de existencias'},
+  escuela:{icon:'🎒',card:'Escuela',sub:'Inclusión escolar, apoyo para aprender',title:'Inclusión escolar y apoyo pedagógico',tema:'Escuela',tags:['intelectual','autismo','lenguaje','auditiva','visual','motriz'],color:'#FFE1EA',
+    que:'El área de pedagogía e inclusión escolar del CRIS te orienta si la escuela no quiere recibir a tu hijo o hija o si necesita apoyo para aprender. El Centro Rosa Mística atiende de día a niñas y niños de 3 a 15 años que son pacientes del CRIS.',
+    why:'Todas las niñas y niños tienen derecho a estudiar. Te ayudan a hablar con la escuela.',
+    pasos:['Si todavía no es paciente del CRIS, empieza por la consulta de valoración.','Lleva las boletas o reportes que tengas.','Te orientan con la escuela o te dicen si puede entrar al Centro Rosa Mística.'],
+    req:[...REQ_MENOR,'Boleta o reporte escolar, si tienes'],sedes:['cris','rosa'],
+    ov:{cris:{nota:'Pedagogía e inclusión escolar. '+VAL_CRIS},rosa:{nota:'Para niñas y niños de 3 a 15 años con discapacidad visual, auditiva, motriz o intelectual, que viven en Huixquilucan y son pacientes del CRIS. Cuidado diario, apoyo pedagógico, talleres y alimentación.'}},
+    costo:'Orientación: pregunta en la sede · Consulta en el CRIS: $200',tiempo:'Llama antes para confirmar.'},
+  trabajo:{icon:'💼',card:'Trabajo y cursos',sub:'Talleres e inclusión laboral',title:'Talleres e inclusión laboral',tema:'Trabajo',tags:['auditiva','motriz','visual','intelectual','psicosocial','autismo'],color:'#E4F4D6',
+    que:'El CRIS tiene inclusión laboral y talleres de computación, braille, pintura y más. La URIS tiene inclusión social.',
     why:'Tu talento cuenta. Hay empresas que buscan personas TCD.',
-    pasos:['Ve a la sede y pide “vinculación laboral”.','Llena una ficha corta con lo que sabes hacer.','Te avisan de cursos y vacantes.'],
-    req:['CURP','INE','Comprobante de domicilio','Credencial de discapacidad, si tienes'],
-    sedes:['centro','norte'],costo:'Sin costo',tiempo:'Registro el mismo día'},
-  psico:{icon:'💬',card:'Apoyo emocional',sub:'Psicología para ti o para quien cuida',title:'Apoyo psicológico (persona o cuidador)',tema:'Bienestar emocional',tags:['psicosocial','autismo','intelectual'],color:'#F4E6FF',
-    que:'Platicas con un psicólogo o psicóloga. También hay grupos para quienes cuidan a alguien.',
+    pasos:['Elige la sede y llama para preguntar por inclusión laboral o talleres.','Ve con tus papeles.','Te registran y te avisan de talleres y vacantes.'],
+    req:[...REQ_ADULTO,'Credencial o certificado de discapacidad, si tienes'],sedes:['cris','uris'],
+    ov:{cris:{nota:'Inclusión laboral, recreativa y cultural. Talleres: computación, braille, pintura, yoga y defensa personal.'},uris:{nota:'Inclusión social y rehabilitación basada en la comunidad.'}},
+    costo:'Pregunta en la sede',tiempo:'Registro en la sede'},
+  psico:{icon:'💬',card:'Apoyo emocional',sub:'Psicología para ti o para quien cuida',title:'Apoyo psicológico (persona o familia)',tema:'Bienestar emocional',tags:['psicosocial','autismo','intelectual'],color:'#F4E6FF',
+    que:'Platicas con un psicólogo o psicóloga. En el CRIS y la URIS atienden a la persona con discapacidad y también a su familia.',
     why:'Cuidar cansa. Tú también mereces apoyo, y hablarlo ayuda.',
-    pasos:['Ve a tu Centro Comunitario o llama para pedir cita.','Pide “atención psicológica”.','La primera cita es para conocerte y ver cómo apoyarte.'],
-    req:['INE','CURP','Comprobante de domicilio'],
-    sedes:['norte','centro','sur'],costo:'Cuota baja según estudio socioeconómico',tiempo:'Cita: 1 a 2 semanas'},
+    pasos:['Elige la sede y llama para pedir cita.','Pide “atención psicológica” para ti o para tu familiar.','La primera cita es para conocerte y ver cómo apoyarte.'],
+    req:REQ_ADULTO,sedes:['cris','uris'],
+    ov:{cris:{nota:'Psicología para la persona con discapacidad y su familia.'},uris:{h:'Martes a jueves de 9:00 a 17:00 · Viernes de 9:00 a 15:00',nota:'Psicología de martes a viernes.'}},
+    costo:'$80 por sesión',tiempo:'Llama para pedir cita.'},
   ts:{icon:'🤝',card:'No sé por dónde empezar',sub:'Una persona te orienta',title:'Trabajo social: orientación personal',tema:'Orientación general',tags:['auditiva','lenguaje','motriz','visual','intelectual','autismo','psicosocial'],color:'#EAEFF1',
     que:'Una persona del DIF te escucha y te dice a dónde ir. Sirve cuando no sabes por dónde empezar.',
     why:'Cuando el caso no es claro, es mejor que una persona te escuche. La app no adivina.',
-    pasos:['Ve a la sede más cercana o llama por teléfono.','Pide hablar con trabajo social.','Te dicen qué servicio te corresponde y te ayudan con la cita.'],
-    req:['Solo tu INE, si la tienes'],
-    sedes:['norte','centro','sur'],costo:'Sin costo',tiempo:'Atención el mismo día'}
+    pasos:['Llama o ve a la sede que te quede mejor.','Pide hablar con trabajo social.','Te dicen qué servicio te corresponde y te ayudan con la cita.'],
+    req:['Solo tu INE, si la tienes'],sedes:['dad','uris'],
+    ov:{dad:{nota:'Módulo de captación y registro: te canalizan al CRIS, la URIS u otro programa.'},uris:{nota:'Trabajo social de la URIS.'}},
+    costo:'Sin costo',tiempo:'Atención el mismo día'}
 };
-const ORDER=['lenguaje','rehab','audicion','vision','credencial','ayudas','escuela','trabajo','psico','ts'];
+/* Misma terapia de lenguaje, con textos y papeles para jóvenes y adultos (no aparece en la lista de inicio) */
+SV.lenguajeAd=Object.assign({},SV.lenguaje,{card:'Habla (jóvenes y adultos)',sub:'Me cuesta hablar o no me entienden',
+  title:'Terapia de lenguaje para jóvenes y adultos',tema:'Habla y comunicación',
+  que:'Un especialista del CRIS o de la URIS revisa cómo habla y se comunica la persona, y le da un plan de terapia de lenguaje o de comunicación alternativa (señas, tableros con dibujos).',
+  why:'Nunca es tarde para la terapia: ayuda a darse a entender mejor en casa, en la calle y en las oficinas.',
+  pasos:['Elige la sede que te quede mejor y llama para confirmar el día de consulta.','Ve con los papeles y pide una “consulta de valoración” para terapia de lenguaje de adultos.','El especialista te da el plan y tus horarios de terapia.'],
+  req:REQ_ADULTO});
+/* Color de cada servicio: en modo noche se mezcla con el fondo para no deslumbrar */
+function tone(c){if(!S.night)return c;const h=x=>parseInt(c.substr(x,2),16),bg=[0x17,0x24,0x29],k=.24;return '#'+[1,3,5].map((x,i)=>Math.round(h(x)*k+bg[i]*(1-k)).toString(16).padStart(2,'0')).join('')}
+const SI=(id,k)=>Object.assign({},SEDES[k]||{n:'Sede',a:'',h:'',t:''},((SV[id]||{}).ov||{})[k]||{});
+const ORDER=['lenguaje','estimulacion','rehab','audicion','vision','credencial','ayudas','escuela','trabajo','psico','ts'];
 const TIPOS=[['todas','Todas'],['auditiva','Auditiva'],['lenguaje','Habla'],['motriz','Motriz'],['visual','Visual'],['intelectual','Intelectual'],['autismo','Autismo'],['psicosocial','Emocional']];
-const EXAMPLES=['Mi niño tiene 4 años y no habla','Mi papá ya no oye bien y en la ventanilla no le entienden','Quiero sacar la credencial de discapacidad','Busco una silla de ruedas para mi mamá'];
-const CASES=['Mi niño tiene 4 años y no habla','Mi papá ya no oye bien y en la ventanilla no le entienden','Ya estoy muy cansada de cuidar a mi hija, siento que no puedo más','Necesito un apoyo'];
+const EXAMPLES={
+  yo:['Ya no oigo bien y en la ventanilla no me entienden','Tuve una embolia y no puedo mover el brazo','Uso silla de ruedas y la mía ya está rota','Veo muy poco y quiero aprender braille','Tengo una discapacidad y busco trabajo','Quiero sacar mi credencial de discapacidad'],
+  familiar:['Mi niño tiene 4 años y no habla','Mi bebé de 8 meses no gatea','Mi papá ya no oye bien y en la ventanilla no le entienden','Busco una silla de ruedas para mi mamá','Quiero sacar la credencial de discapacidad de mi hijo','Cuido a mi hija y ya estoy muy cansada']
+};
+const CASES=['Mi niño tiene 4 años y no habla','Mi papá ya no oye bien y en la ventanilla no le entienden','Ya estoy muy cansada de cuidar a mi hija, siento que no puedo más','Necesito un apoyo','Mi bebé de 8 meses no gatea'];
 
 /* ================== "IA" del prototipo ==================
    Simula el triaje: en el piloto un modelo de lenguaje interpreta la frase,
    pero SOLO puede responder con servicios de este catálogo curado. */
 const RISK=/suicid|matarme|me quiero morir|quitarme la vida|no quiero vivir|me pega|nos pega|le pega|golpea|abus|violencia|maltrat/;
 const RULES=[
-  {s:'audicion',w:4,re:/no oye|no escucha|no me escucha|sord|oido|oir bien|aparato para oir|auxiliar auditivo|lengua de senas|\blsm\b|senas/},
-  {s:'lenguaje',w:4,re:/no habla|habla poco|no dice|no pronuncia|tartamud|lenguaje|no se le entiende|no le entiendo|balbuce|no dice palabras/},
+  {s:'estimulacion',w:5,re:/estimulacion|estimulo temprano|recien nacid|no gatea|gatear|no se sienta|no sostiene la cabeza|no se voltea/},
+  {s:'estimulacion',w:3,re:/\bbebe\b|\bbebito\b|\bbebita\b/},
+  {s:'audicion',w:4,re:/no oye|no oigo|oigo poco|no escucho|no escucha|no me escucha|sord|oido|oir bien|aparato para oir|auxiliar auditivo|lengua de senas|\blsm\b|senas/},
+  {s:'lenguaje',w:4,re:/no habla|no se hablar|no puedo hablar|me cuesta hablar|hablo poco|no me entienden cuando hablo|habla poco|no dice|no pronuncia|tartamud|lenguaje|no se le entiende|no le entiendo|balbuce|no dice palabras/},
   {s:'lenguaje',w:3,re:/autis|\btea\b|no mira a los ojos|aleteo|berrinche|retraso|desarrollo|sindrome de down|\bdown\b/},
   {s:'rehab',w:4,re:/no camina|caminar|terapia fisica|rehabilit|embolia|fractura|paralisis|no puede mover|piernas|brazo|cadera/},
-  {s:'ayudas',w:4,re:/silla de ruedas|andadera|baston|muleta|protesis|aparato ortopedico/},
-  {s:'vision',w:4,re:/no ve |no ve$|no ve bien|ciego|ciega|la vista|baja vision|no alcanza a ver|braille|lentes/},
+  {s:'ayudas',w:4,re:/silla de ruedas|mi silla|andadera|baston|muleta|protesis|aparato ortopedico/},
+  {s:'vision',w:4,re:/no ve |no ve$|no ve bien|no veo|veo poco|veo muy poco|ciego|ciega|la vista|baja vision|no alcanza a ver|braille|lentes/},
   {s:'credencial',w:5,re:/credencial|certificado de discapacidad|descuento|tarjeta de discapacidad|placa|estacionamiento/},
   {s:'psico',w:3,re:/cansad|agotad|triste|deprim|no puedo mas|estres|ansied|angusti|llor|nervios|me siento mal|desesper/},
   {s:'escuela',w:4,re:/escuela|kinder|primaria|secundaria|maestr|no lo aceptan|no la aceptan|usaer/},
@@ -503,15 +666,19 @@ function analyze(raw){
   else if(/\b(esposo|marido)\b/.test(t)) para='Tu esposo';
   else if(/\b(esposa|senora)\b/.test(t)) para='Tu esposa';
   else if(/\bherman/.test(t)) para='Tu hermano o hermana';
-  else if(/\b(soy|yo|tengo|necesito|me duele|no puedo)\b/.test(t)&&!/\bmi (familiar|pariente)\b/.test(t)) para='Para ti';
+  else if(/\b(soy|yo|tengo|tuve|necesito|me duele|no puedo|no se|no oigo|no veo|uso|mi silla)\b/.test(t)&&!/\bmi (familiar|pariente)\b/.test(t)) para='Para ti';
   else para=S.quien==='yo'?'Para ti':'Tu familiar';
   if(sc.psico && /cuid|atender a|mi hija|mi hijo/.test(t)){caregiver=true;para='Para ti, que cuidas a alguien';sc.psico+=2;}
   if(kid && sc.psico && !caregiver) sc.psico-=1;
   const ranked=Object.entries(sc).filter(([,v])=>v>=3).sort((a,b)=>b[1]-a[1]);
   if(!ranked.length) return {type:'unknown',text:raw};
-  const top=ranked[0][0], extra=ranked.slice(1,3).map(r=>r[0]);
+  let top=ranked[0][0]; const extra=ranked.slice(1,3).map(r=>r[0]);
+  /* Habla en jóvenes y adultos: misma terapia, textos y papeles de adulto */
+  if(top==='lenguaje'&&!kid&&(ageM?+ageM[1]>=15:para!=='Tu familiar'))top='lenguajeAd';
   if(caregiver && top==='psico') extra.unshift('ts');
-  const comm=['audicion','lenguaje'].includes(top)||extra.includes('audicion')||/no le entienden|no me entienden|ventanilla|comunicar/.test(t);
+  const chico=kid&&(!!mesM||kidM[1]==='bebe'||(ageM&&+ageM[1]<=4));
+  if(chico&&['lenguaje','rehab','audicion'].includes(top)) extra.unshift('estimulacion');
+  const comm=['audicion','lenguaje','lenguajeAd'].includes(top)||extra.includes('audicion')||/no le entienden|no me entienden|ventanilla|comunicar/.test(t);
   const ask=(top==='lenguaje' && kid)?'hearing':null;
   const conf=ranked[0][1]>=4 && (ranked.length<2||ranked[0][1]-ranked[1][1]>=1)?'alta':'media';
   return {type:'match',text:raw,top,extra:[...new Set(extra)].filter(x=>x!==top),para,kid,caregiver,comm,ask,answer:null,conf};
@@ -542,12 +709,17 @@ const EMOS={
   cansado:{e:'😴',n:'Cansado',say:'Estoy cansado',body:'Ojos pesados y poca energía.',tips:['Descansa un rato','Toma agua','Pide ayuda con lo que falta']},
   tranquilo:{e:'😌',n:'Tranquilo',say:'Me siento tranquilo',body:'Respiración lenta y el cuerpo suelto.',tips:['Disfruta este momento','Comparte la calma con alguien']}
 };
-const SENAS=[['👋','Hola','Para saludar en la ventanilla'],['🙏','Gracias','Para agradecer'],['🆘','Ayuda','Para pedir apoyo'],['🤲','Por favor','Para pedir algo con amabilidad'],['🚻','Baño','Para preguntar dónde está'],['👨‍👩‍👧','Familia','Para hablar de tu familia']];
+/* Señas LSM: juego SEÑAS GAME, creado por un compañero del equipo del hackathon. Se abre dentro de la app. */
+const LSM_GAME={url:'senas-game/index.html',
+  niveles:[['👋','Nivel 1 · Saludos y cortesía','Primeros encuentros','Saludar, agradecer, pedir por favor y preguntar cómo está la otra persona.'],
+    ['🏠','Nivel 2 · El hogar y la comunidad','Mi familia y personas','Presentar a mamá, papá, hermanos y amistades, y pedir ayuda.'],
+    ['🛒','Nivel 3 · Vida cotidiana','En la ciudad y la tienda','Comprar en el mercado, preguntar precios, pedir agua o comida y ubicar lugares.'],
+    ['💬','Nivel 4 · Comunicación real','Emociones y conversación','Decir cómo te sientes y sostener una plática con empatía.']]};
 
 /* ================== Estado ================== */
 const S={mode:'phone',bare:false,screen:'home',hist:[],quien:'familiar',filter:'todas',query:'',result:null,thinking:false,
   f:null,checks:{},phrase:[],cat:'basicas',disc:'respira',breath:{on:false,theme:'globo',voz:false},emo:null,flip:{},
-  saved:[],offline:false,zona:'norte',big:false,hc:false,ov:null,ovData:null,rot:false,attract:false,reading:false,listening:false,lastAct:Date.now()};
+  saved:[],offline:false,col:null,big:false,night:(()=>{try{return localStorage.getItem('puente-night')==='1'}catch(e){return false}})(),ov:null,ovData:null,rot:false,attract:false,reading:false,listening:false,lastAct:Date.now()};
 try{S.saved=JSON.parse(localStorage.getItem('puente_fichas')||'[]')}catch(e){}
 const persist=()=>{try{localStorage.setItem('puente_fichas',JSON.stringify(S.saved))}catch(e){}};
 
@@ -633,22 +805,24 @@ function paraSpeech(p){
   return 'Es para '+lcFirst(p)+'.';
 }
 const telSpeech=t=>t.split(' ').map(g=>g.split('').join(' ')).join(', ');
+const horaSpeech=h=>h.replace(/ · /g,'. ').replace(/ a (\d)/g,' a las $1').replace(/de (\d)/g,'de las $1');
 function fichaSpeech(){
-  const f=S.f,s=SV[f.id],sd=SEDES[f.sede];
+  const f=S.f,s=SV[f.id],sd=SI(f.id,f.sede),tr=trip(f.sede),col=myCol();
   const ord=['Primero','Después','Al final'];
-  const [dias,horas]=sd.h.split(' · ');
   return `Esta es tu ficha. ${paraSpeech(f.para)}
   El servicio que te corresponde es: ${s.title}. ${s.que}
   Esto es lo que tienes que hacer. ${s.pasos.map((p,i)=>`${ord[i]}: ${lcFirst(p)}`).join(' ')}
   Lleva estos papeles, en original y copia: ${listaNatural(s.req.map(lcFirst))}.
-  Tienes que ir ${{cris:'al CRIS, el Centro de Rehabilitación e Integración Social',centro:'a las oficinas centrales del DIF',norte:'al Centro Comunitario de la Zona Norte',sur:'al Centro Comunitario de la Zona Sur'}[f.sede]}. La dirección es ${sd.a}. Abren de ${lcFirst(dias)}, de ${horas.replace(' a ',' a las ')}.
+  ${s.sedes.length>1?`Este servicio se da en ${s.sedes.length} sedes. La que elegiste es`:'Tienes que ir a'}: ${sd.n.replace(' · ',', ')}. La dirección es ${sd.a}. El horario es: ${horaSpeech(sd.h)}. ${sd.nota||''}
+  ${tr?`Desde ${col.n} son unos ${tr.km<1?Math.round(tr.km*10)*100+' metros':kmTxt(tr.km).replace('.',' punto ')+' kilómetros'}. ${tr.walk?`Caminando, tardas de ${rngVoz(tr)}. Toca el botón Ver ruta para ver el camino.`:`En transporte público tardas más o menos de ${rngVoz(tr)}.${tr.guia?'':' Toca el botón Ver ruta para saber qué camión tomar.'}`}`:(col?'':'Si eliges tu colonia, te digo cuál sede te queda más cerca y cómo llegar.')}
+  ${guiaVoz(f.id,f.sede)}
   Si tienes dudas, llama al ${telSpeech(sd.t)}.`;
 }
 let toastT;
 function toast(msg){const a=$('#app');const old=a.querySelector('.toast');if(old)old.remove();const d=document.createElement('div');d.className='toast';d.textContent=msg;a.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2600)}
 const folio=()=>'F-'+(1000+Math.floor(Math.random()*9000));
 
-/* ================== Render ================== */
+/* ================== Dibujar pantallas ================== */
 const NAV=[['home','🏠','Inicio'],['board','🧩','Decirlo'],['discover','🌱','Descubre'],['saved','📁','Mis fichas']];
 function shell(){
   const wide=S.mode!=='phone';
@@ -656,21 +830,22 @@ function shell(){
     <div class="promo-bar" id="promoBar"></div>
     <header class="head">
       <div class="h-row">
-        <div class="brand">${LOGO}<div><b>Puente</b><small>DIF Huixquilucan · Orientación TCD</small></div></div>
+        <div class="brand">${LOGO}<div><b>DIF Integra</b><small>Huixquilucan · Orientación TCD</small></div></div>
         ${S.mode==='kiosk'?`<button class="end" data-act="end">✖ Terminar</button>`:''}
         <button class="sos" data-act="sos" aria-label="Ayuda urgente">🆘 <span>Urgente</span></button>
       </div>
       <div class="tools" role="toolbar" aria-label="Accesibilidad">
         <button class="tool" data-act="big" aria-pressed="${S.big}">Aa <span>Letra grande</span></button>
         <button class="tool" data-act="read" aria-pressed="${S.reading}">🔊 <span>Leer</span></button>
-        <button class="tool" data-act="hc" aria-pressed="${S.hc}">◐ <span>Contraste</span></button>
+        <button class="tool" data-act="night" aria-pressed="${S.night}" aria-label="${S.night?'Cambiar a modo día':'Cambiar a modo noche'}">${S.night?'☀️ <span>Día</span>':'🌙 <span>Noche</span>'}</button>
         <button class="tool icon" data-act="voice" aria-label="Elegir la voz">🎙️<span class="wide-only">Voz</span></button>
       </div>
     </header>
     <nav class="nav" aria-label="Secciones"></nav>
     <main class="screen" id="screen"></main>
   </div><div id="ov"></div>`;
-  $('#app').classList.toggle('big',S.big);$('#app').classList.toggle('hc',S.hc);
+  $('#app').classList.toggle('big',S.big);$('#app').classList.toggle('night',S.night);
+  document.querySelector('meta[name=theme-color]').content=S.night?'#0F1A1E':'#0E6E65';
   render();
 }
 function renderNav(){
@@ -685,8 +860,8 @@ function renderPromo(){
   if(S.mode!=='promotor'){b.innerHTML='';return}
   const pend=S.saved.filter(x=>!x.sync).length;
   b.innerHTML=`<b>📋 Modo promotor</b>
-    <label>Colonia de la visita: <select data-act="zona" aria-label="Zona">
-      ${['norte','centro','sur'].map(z=>`<option value="${z}" ${S.zona===z?'selected':''}>Zona ${SEDES[z].z}</option>`).join('')}</select></label>
+    <label>Colonia de la visita: <select data-act="zona" aria-label="Colonia de la visita">
+      <option value="">Elige…</option>${COL_GRUPOS.map(([t,l])=>`<optgroup label="${l.replace(/^\S+ /,'')}">${colAlta(t).map(([c,i])=>`<option value="${i}" ${S.col===i?'selected':''}>${c.n}</option>`).join('')}</optgroup>`).join('')}</select></label>
     <button class="net ${S.offline?'off':''}" data-act="net">${S.offline?'📵 Sin señal':'📶 Con señal'}${pend?` · ${pend} por enviar`:''}</button>`;
 }
 function render(){
@@ -712,18 +887,18 @@ function home(){
     </div>
     <div class="card ask">
       <label for="q" class="sr">Escribe qué necesitas</label>
-      <textarea id="q" rows="3" placeholder="Escríbelo como se lo dirías a alguien de confianza…">${esc(S.query)}</textarea>
+      <textarea id="q" rows="3" placeholder="${S.quien==='yo'?'Cuéntanos qué te pasa, como se lo dirías a alguien de confianza…':'Cuéntanos quién es (tu hijo, tu mamá…), su edad y qué le pasa…'}">${esc(S.query)}</textarea>
       <div class="ask-actions">
         ${micAvailable()?`<button class="mic ${S.listening?'on':''}" data-act="mic" aria-label="Decirlo con voz">🎤</button>`:''}
         <button class="btn primary" data-act="ask">Buscar mi servicio →</button>
       </div>
-      <div class="examples"><span>O toca un ejemplo:</span>${EXAMPLES.map(e=>`<button class="ex" data-act="example" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+      <div class="examples"><span>${S.quien==='yo'?'O toca un ejemplo que se parezca a lo que te pasa:':'O toca un ejemplo que se parezca a lo que le pasa:'}</span>${EXAMPLES[S.quien==='yo'?'yo':'familiar'].map(e=>`<button class="ex" data-act="example" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div>
     </div>
     <button class="card promo" data-act="go" data-to="board"><span class="pi">🧩</span><span><b>¿Te cuesta hablar en la ventanilla?</b>Arma tu frase con dibujos y la app la dice por ti.</span></button>
   </div><div>
     <h2 class="sec">O toca lo que necesitas</h2>
     <div class="chips scroll" role="group" aria-label="Tipo de discapacidad">${TIPOS.map(([k,l])=>`<button class="chip ${S.filter===k?'on':''}" data-act="filter" data-v="${k}" aria-pressed="${S.filter===k}">${l}</button>`).join('')}</div>
-    <div class="needs" style="margin-top:12px">${list.map(id=>{const s=SV[id];return `<button class="need" data-act="ficha" data-id="${id}"><span class="ic" style="background:${s.color}">${s.icon}</span><b>${s.card}</b><small>${s.sub}</small></button>`}).join('')}</div>
+    <div class="needs" style="margin-top:12px">${list.map(id=>{const s=SV[id];return `<button class="need" data-act="ficha" data-id="${id}"><span class="ic" style="background:${tone(s.color)}">${s.icon}</span><b>${s.card}</b><small>${s.sub}</small></button>`}).join('')}</div>
     <p class="privacy">🔒 No pedimos tu nombre, tu CURP ni tu diagnóstico. Nada sale de este dispositivo.</p>
   </div></div>`;
 }
@@ -742,7 +917,7 @@ function understand(){
     <span class="ai-badge">✨ Asistente</span>
     <h2 style="margin-top:10px">Quiero entenderte bien 🤔</h2>
     <p>Prefiero preguntarte antes que adivinar. ¿Cuál se parece más a lo que necesitas?</p>
-    <div class="qopts">${['lenguaje','rehab','audicion','credencial','ayudas','psico'].map(id=>`<button data-act="ficha" data-id="${id}" data-text="${esc(r.text)}">${SV[id].icon} ${SV[id].card} <small class="muted">· ${SV[id].sub}</small></button>`).join('')}</div>
+    <div class="qopts">${['lenguaje','estimulacion','rehab','audicion','credencial','ayudas','psico'].map(id=>`<button data-act="ficha" data-id="${id}" data-text="${esc(r.text)}">${SV[id].icon} ${SV[id].card} <small class="muted">· ${SV[id].sub}</small></button>`).join('')}</div>
   </div>
   <button class="btn primary block" data-act="ficha" data-id="ts" data-text="${esc(r.text)}">🤝 Mejor hablar con una persona de trabajo social</button>
   <p class="how">ℹ️ Fallo controlado: si la IA no está segura, no inventa una respuesta. Pregunta o te pasa con una persona.</p></div>`;
@@ -759,7 +934,7 @@ function understand(){
       ${r.comm?`<li><span>🧩</span><div><b>Comunicación:</b> puede necesitar apoyo para darse a entender</div></li>`:''}
     </ul>
     <div class="match"><small>Servicio que te corresponde</small>
-      <div class="svc-row"><span class="mi" style="background:${s.color}">${s.icon}</span><b>${s.title}</b></div>
+      <div class="svc-row"><span class="mi" style="background:${tone(s.color)}">${s.icon}</span><b>${s.title}</b></div>
       <p style="margin:.2em 0 0">${s.que}</p>
     </div>
   </div>
@@ -771,20 +946,253 @@ function understand(){
   <p class="how">ℹ️ La IA solo busca en el catálogo verificado del DIF y no da diagnósticos. Si no está segura, te pasa con una persona.</p></div>`;
 }
 
+/* ---------- Colonias de Huixquilucan (polígonos simplificados y centroides, GeoJSON oficial del portal del DIF) ---------- */
+const PROJ={"minLon": -99.40418, "maxLat": 19.438863, "cos": 0.9433900916573923, "k": 6435.556174503209, "W": 1000, "H": 872};
+const COLONIAS=[{"n":"Agua Bendita","c":[19.35886,-99.37146],"p":"M234 517L219 511L211 511L202 507L170 506L175 512L172 520L197 524L205 520L210 523L216 521L221 525L234 517Z","t":"ran","alta":1},{"n":"Agua Blanca","c":[19.35539,-99.37487],"p":"M221 525L216 521L210 523L205 520L197 524L172 520L154 526L148 541L169 568L172 555L184 555L197 536L202 533L212 533L221 525Z","t":"ran","alta":1},{"n":"Ampliación Palo Solo","c":[19.40984,-99.27269],"p":"M782 196L790 208L788 211L799 208L803 210L814 191L811 189L818 174L819 172L801 163L800 165L799 164L786 178L778 182L778 191L782 196Z","t":"col"},{"n":"Balcones de la Herradura","c":[19.41821,-99.26532],"p":"M859 138L856 115L863 114L862 110L843 120L827 133L825 141L828 146L832 144L829 147L834 151L839 152L841 147L854 138L859 138Z","t":"otra"},{"n":"Bosque Real","c":[19.42362,-99.28764],"p":"M649 32L652 46L662 73L662 82L657 93L636 117L632 128L636 145L645 164L656 199L671 196L677 200L692 191L696 190L709 180L713 181L727 174L744 158L753 157L750 150L739 152L737 157L735 158L726 150L742 143L749 132L745 121L752 116L751 113L761 106L770 101L798 78L798 76L797 71L796 71L753 0L686 38L678 25L677 15L668 13L668 16L662 21L663 24L660 30L649 32Z","t":"otra"},{"n":"Bosques de la Herradura","c":[19.4239,-99.26104],"p":"M857 55L850 62L855 66L854 68L846 71L852 84L842 85L838 93L836 93L829 92L824 97L819 107L834 128L843 120L862 110L863 115L871 114L872 118L879 121L916 116L917 114L913 108L921 101L901 90L898 77L868 64L857 55Z","t":"otra"},{"n":"Bosques de las Lomas Sección XI","c":[19.40524,-99.2514],"p":"M903 225L905 244L962 193L964 189L948 194L941 200L930 209L919 213L916 217L910 219L903 225Z","t":"otra"},{"n":"Bosques de las Palmas","c":[19.40158,-99.27806],"p":"M712 262L723 263L743 277L747 276L752 262L758 253L771 245L775 251L788 246L798 245L810 255L810 261L814 264L826 253L824 250L820 251L817 246L827 239L823 231L813 229L805 230L804 235L782 234L776 236L778 229L776 220L780 213L788 211L790 208L783 195L770 204L741 229L735 232L729 231L720 250L712 262Z","t":"otra"},{"n":"Constituyentes de 1917","c":[19.41314,-99.27498],"p":"M783 143L781 147L780 158L783 162L764 184L769 188L786 178L799 164L798 157L801 154L801 152L789 151L788 149L789 144L783 143Z","t":"col"},{"n":"Cuarto Cuartel, Barrio de San Melchor","c":[19.36057,-99.35104],"p":"M337 511L325 494L332 492L330 490L326 488L309 489L309 495L312 497L307 498L309 501L320 511L319 515L325 519L328 523L333 523L337 511Z","t":"cab","alta":1},{"n":"El Arenal","c":[19.41575,-99.30526],"p":"M652 97L641 94L609 113L590 119L583 131L575 131L565 138L560 146L562 159L558 161L551 173L552 182L556 182L560 193L562 188L566 187L572 185L581 187L586 183L606 188L612 181L620 179L626 169L636 164L641 155L632 128L639 111L652 97Z","t":"col","alta":1},{"n":"El Bosque","c":[19.41647,-99.27386],"p":"M800 152L793 137L789 135L781 142L783 143L789 144L788 149L789 151L800 152Z","t":"col"},{"n":"El Cerrito","c":[19.35307,-99.34872],"p":"M327 588L338 586L339 588L345 588L349 582L350 573L347 558L357 554L366 546L363 538L355 521L345 511L337 520L333 523L335 526L322 536L306 552L313 570L327 588Z","t":"ran","alta":1},{"n":"El Guarda","c":[19.41474,-99.37482],"p":"M75 135L94 142L104 143L115 147L131 157L144 174L157 201L186 195L228 174L247 169L278 163L161 111L156 126L153 127L130 131L82 129L75 135Z","t":"ran","alta":1},{"n":"El Hielo","c":[19.42272,-99.35572],"p":"M386 44L380 45L376 41L369 40L367 43L361 41L359 44L339 44L334 46L328 45L311 54L309 58L303 55L298 56L288 53L278 55L268 53L264 54L261 51L254 51L250 63L232 71L226 79L218 83L208 99L193 98L180 107L170 104L164 105L161 111L278 163L322 163L361 146L366 148L370 145L376 146L379 144L377 142L377 125L375 120L350 115L381 85L386 44Z","t":"col","alta":1},{"n":"El Laurel","c":[19.35348,-99.36681],"p":"M268 509L237 515L212 533L202 533L197 536L184 555L172 555L169 568L237 584L249 585L253 567L251 559L256 556L261 550L264 536L268 535L267 528L273 519L268 509Z","t":"ran","alta":1},{"n":"El Mirador","c":[19.40059,-99.32763],"p":"M473 273L494 256L479 217L466 219L460 231L461 235L447 233L446 236L440 236L437 241L431 240L432 245L424 250L432 255L452 261L473 273Z","t":"col","alta":1},{"n":"El Olivo","c":[19.38669,-99.27766],"p":"M760 316L762 332L752 361L754 364L759 358L780 343L783 327L783 317L760 316Z","t":"col"},{"n":"El Palacio","c":[19.35176,-99.35715],"p":"M306 552L304 549L304 547L311 541L307 535L293 528L295 526L287 522L276 536L277 531L272 535L260 558L257 561L256 560L252 562L253 567L249 585L260 592L263 592L266 581L266 575L280 575L282 578L291 581L295 585L327 588L313 570L306 552Z","t":"pue","alta":1},{"n":"El Pedregal","c":[19.42432,-99.27341],"p":"M745 121L746 125L754 120L755 123L785 102L787 105L793 99L796 106L810 94L819 91L817 87L827 84L826 80L836 74L830 66L818 70L798 87L796 80L770 101L751 113L752 116L745 121Z","t":"col"},{"n":"El Plan","c":[19.35477,-99.33996],"p":"M418 567L420 565L419 558L405 533L400 521L391 519L385 523L384 526L379 526L375 530L369 531L355 521L367 544L369 559L375 557L380 547L384 545L389 548L390 552L393 552L394 554L398 557L404 556L415 568L418 567Z","t":"ran","alta":1},{"n":"Federal Burocrática","c":[19.41943,-99.27096],"p":"M789 114L792 120L787 127L789 135L793 137L800 152L805 151L819 139L825 137L834 128L830 122L819 107L822 101L818 97L805 104L805 108L802 110L789 114Z","t":"col"},{"n":"Hacienda de las Palmas","c":[19.39169,-99.28934],"p":"M656 317L678 320L673 331L671 338L681 339L683 342L678 356L694 354L716 347L719 330L726 317L725 302L727 298L726 287L733 282L736 283L740 290L750 290L747 276L743 277L723 263L712 262L699 264L672 275L654 286L656 317Z","t":"otra"},{"n":"Ignacio Allende","c":[19.34103,-99.36355],"p":"M327 588L295 585L291 581L282 578L280 575L266 575L266 581L263 592L260 592L249 585L169 568L164 579L166 586L164 597L166 607L163 614L159 615L156 627L165 631L191 638L198 652L207 661L224 664L235 662L232 681L236 695L232 721L237 724L248 697L277 702L287 701L303 676L308 651L317 633L319 616L327 588Z","t":"pue","alta":1},{"n":"Jardines de la Herradura","c":[19.41276,-99.26639],"p":"M803 210L804 212L811 205L821 189L838 180L853 163L863 148L865 136L859 138L854 138L849 141L843 154L834 163L822 164L811 189L814 191L803 210Z","t":"otra"},{"n":"Jesús del Monte","c":[19.37851,-99.29411],"p":"M656 317L658 339L653 361L647 380L640 387L638 396L641 427L636 442L630 450L638 459L642 450L645 448L659 449L664 444L670 442L675 428L681 422L686 421L695 397L693 386L704 371L711 368L717 357L716 347L694 354L678 356L683 342L681 339L671 338L673 331L678 320L656 317Z","t":"col"},{"n":"La Cañada","c":[19.31897,-99.36893],"p":"M75 696L135 856L167 831L175 831L182 838L193 841L199 847L205 847L207 846L249 872L290 872L289 851L353 780L348 768L335 762L335 758L330 757L321 747L313 742L310 735L313 728L301 707L292 706L287 701L277 702L248 697L237 724L232 721L236 695L232 680L221 690L170 687L135 699L75 696Z","t":"ran","alta":1},{"n":"La Glorieta","c":[19.40882,-99.39111],"p":"M21 280L63 252L118 208L157 201L144 174L131 157L115 147L104 143L94 142L75 135L73 133L75 129L68 128L61 131L56 127L50 125L21 280Z","t":"ran","alta":1},{"n":"La Herradura Secciones I, II y III","c":[19.42005,-99.25203],"p":"M921 101L913 108L917 114L916 116L879 121L872 118L871 114L856 115L859 138L865 136L870 144L875 144L879 139L886 144L897 148L906 141L907 139L912 140L917 134L924 139L918 141L918 143L932 140L938 138L940 132L950 139L974 123L973 120L977 112L987 102L972 94L965 93L952 95L924 103L921 101Z","t":"otra"},{"n":"La Herradura, Magnocentro","c":[19.40428,-99.27386],"p":"M788 211L780 213L776 220L778 229L776 236L782 234L804 235L805 232L804 212L803 210L799 208L788 211Z","t":"otra"},{"n":"La Magdalena Chichicaspa","c":[19.42174,-99.32276],"p":"M386 44L381 85L350 115L375 120L377 125L377 142L379 144L376 146L370 145L366 148L361 146L374 170L383 177L374 191L402 200L428 195L454 183L456 191L453 203L459 205L458 212L466 219L523 213L534 217L557 205L560 193L556 182L552 182L551 173L558 161L562 159L560 146L565 138L575 131L583 131L590 119L609 113L641 94L652 97L659 90L662 82L662 73L652 46L649 32L645 32L638 38L634 32L630 37L631 42L622 34L620 36L622 40L622 44L615 44L601 47L595 41L589 40L583 37L574 27L568 25L566 28L561 30L557 27L538 22L530 29L530 39L519 44L511 36L505 40L501 41L495 34L493 34L490 32L487 32L482 31L480 25L472 21L470 18L466 18L464 15L459 17L451 12L442 21L430 16L427 17L428 20L423 24L420 30L411 36L406 36L406 38L386 44Z","t":"pue","alta":1},{"n":"La Retama","c":[19.37717,-99.28855],"p":"M720 394L717 395L707 393L706 395L704 386L696 381L693 386L695 397L691 411L698 410L701 410L707 400L719 402L720 394Z","t":"col"},{"n":"La Unidad","c":[19.41848,-99.2758],"p":"M789 135L787 127L792 120L789 114L784 115L785 122L782 122L779 119L776 121L776 127L772 125L771 128L769 129L770 133L769 146L769 149L771 149L772 146L781 143L789 135Z","t":"col"},{"n":"Las Canteras","c":[19.42506,-99.27126],"p":"M797 71L798 78L796 80L798 87L818 70L830 66L836 74L826 80L827 84L817 87L819 91L810 94L796 106L793 99L787 105L785 102L755 123L754 120L746 125L749 132L742 143L726 150L735 158L737 157L739 152L748 151L751 149L751 146L748 145L750 139L752 138L753 142L756 142L763 130L771 128L772 125L776 127L776 121L779 119L782 122L785 122L784 115L802 110L805 108L805 104L815 98L818 97L822 101L829 92L836 93L838 93L842 85L852 84L846 71L854 68L855 66L850 62L857 55L853 50L851 44L850 26L845 32L842 33L834 48L830 51L824 59L818 58L817 62L809 60L804 66L798 66L797 71Z","t":"col"},{"n":"Llano Grande","c":[19.36816,-99.39228],"p":"M173 467L130 417L5 405L3 464L1 500L64 500L80 510L87 511L118 482L173 467Z","t":"ran","alta":1},{"n":"Loma del Carmen","c":[19.4164,-99.27884],"p":"M771 149L769 149L770 132L769 129L763 130L757 138L756 142L753 142L752 138L750 139L748 145L751 146L750 152L753 157L765 155L772 151L771 149Z","t":"col"},{"n":"Lomas Anáhuac","c":[19.40249,-99.26305],"p":"M880 239L880 223L889 202L896 191L897 183L901 177L894 177L894 175L879 181L875 188L868 194L867 218L856 221L855 224L843 233L831 244L818 249L820 251L824 250L826 253L811 268L813 270L816 276L816 287L826 287L834 279L840 262L845 257L850 259L852 254L861 252L865 255L867 254L870 250L878 244L881 241L880 239Z","t":"otra"},{"n":"Lomas Country Club","c":[19.40416,-99.28944],"p":"M753 157L744 158L727 174L713 181L709 180L696 190L692 191L677 200L671 196L656 199L656 205L646 230L645 240L654 278L654 286L686 269L699 264L712 262L726 237L729 231L735 232L741 229L754 218L754 214L749 210L736 211L735 202L742 185L751 178L754 162L758 162L760 158L768 156L768 154L753 157Z","t":"otra"},{"n":"Lomas de Tecamachalco, Sección Bosques I y II, Sección Cumbre","c":[19.41117,-99.24959],"p":"M974 123L939 147L939 151L925 152L919 162L915 163L915 166L907 171L905 177L901 177L897 183L896 191L889 202L880 223L879 239L883 224L887 219L889 219L886 233L894 247L900 234L899 227L907 221L916 217L923 211L930 209L946 194L971 186L983 177L999 172L998 169L1000 168L977 132L974 123Z","t":"otra"},{"n":"Lomas de la Herradura","c":[19.41416,-99.2579],"p":"M865 136L863 148L853 163L840 179L830 185L840 189L862 178L865 182L870 181L872 179L869 173L879 174L893 171L900 173L900 175L894 175L894 177L895 178L905 177L907 171L915 166L915 163L919 162L925 152L939 151L939 147L950 139L940 132L938 138L932 140L918 143L918 141L924 139L917 134L912 140L907 139L906 141L897 148L886 144L879 139L875 144L870 144L865 136Z","t":"otra"},{"n":"Lomas de las Palmas","c":[19.39448,-99.27211],"p":"M831 284L826 287L816 287L816 276L811 268L814 264L810 261L810 264L804 269L801 264L799 268L797 267L796 262L790 260L784 261L783 270L779 277L778 282L778 292L783 290L789 290L788 295L797 301L794 310L801 308L805 304L809 304L813 314L817 312L818 306L825 301L827 288L831 284Z","t":"otra"},{"n":"Lomas del Olivo","c":[19.39218,-99.27706],"p":"M759 303L760 316L783 317L781 312L781 302L786 290L778 292L778 282L764 281L767 293L759 303Z","t":"otra"},{"n":"Lomas del Sol","c":[19.38986,-99.27385],"p":"M813 314L809 304L805 304L801 308L794 310L797 301L788 295L789 290L786 290L781 302L781 312L783 316L782 326L783 327L780 343L795 330L798 318L800 317L813 314Z","t":"otra"},{"n":"Montón Cuarteles","c":[19.41094,-99.2792],"p":"M760 158L758 162L754 163L751 178L742 185L735 202L736 211L749 210L754 214L754 218L759 212L757 209L761 200L756 203L748 196L750 194L752 196L760 188L761 190L765 190L767 186L764 184L767 179L783 162L780 158L781 147L783 143L774 145L768 156L760 158Z","t":"col"},{"n":"Palo Solo","c":[19.41443,-99.27026],"p":"M819 172L822 164L828 161L821 151L816 148L818 142L825 137L819 139L805 151L801 152L801 154L798 157L799 165L801 163L819 172Z","t":"col"},{"n":"Parques de la Herradura","c":[19.4066,-99.26568],"p":"M818 249L831 244L843 233L855 224L856 221L867 218L868 194L875 188L879 181L886 179L895 174L900 174L893 171L882 174L869 173L872 179L870 181L865 182L862 178L840 189L830 185L821 189L804 215L805 230L823 231L826 235L827 239L817 246L818 249Z","t":"otra"},{"n":"Paseo de las Palmas","c":[19.39733,-99.2769],"p":"M810 261L810 255L798 245L788 246L775 251L771 245L758 253L752 262L747 276L750 290L759 303L767 293L764 281L778 282L779 277L783 272L784 261L794 260L796 262L797 267L799 268L801 264L804 269L810 264L810 261Z","t":"otra"},{"n":"Piedra Grande","c":[19.3467,-99.3869],"p":"M75 696L135 699L170 687L221 690L232 680L235 662L224 664L207 661L198 652L191 638L165 631L156 627L159 615L163 614L166 607L164 597L166 586L164 579L169 568L148 541L154 526L172 520L175 512L170 506L155 504L152 495L142 488L132 484L118 482L87 511L80 510L64 500L1 500L0 512L0 531L2 551L27 585L38 604L61 656L75 696Z","t":"ran","alta":1},{"n":"Pirules","c":[19.40738,-99.2779],"p":"M780 197L773 195L761 200L757 209L759 212L764 210L770 204L780 197Z","t":"col"},{"n":"Primer Cuartel, Barrio San Martín","c":[19.35716,-99.35259],"p":"M293 528L307 535L311 541L304 547L304 549L306 552L322 536L335 526L333 523L329 523L319 515L320 511L312 504L293 528Z","t":"cab","alta":1},{"n":"Quinto Cuartel, Barrio de San Juan Bautista","c":[19.36323,-99.33862],"p":"M362 470L354 482L343 480L338 487L345 485L348 506L345 506L345 511L363 527L369 531L374 531L379 526L384 526L385 523L391 519L396 519L400 521L405 533L422 497L471 479L463 468L452 458L420 454L381 450L382 455L380 457L362 470Z","t":"cab","alta":1},{"n":"Rinconada de la Herradura","c":[19.41526,-99.2675],"p":"M825 164L835 162L843 154L849 141L841 147L839 152L834 151L829 147L831 144L828 146L824 139L822 139L818 142L816 148L821 151L828 161L826 161L825 164Z","t":"otra"},{"n":"San Bartolomé Coatepec","c":[19.39763,-99.31447],"p":"M656 199L627 209L593 214L589 216L581 216L578 221L564 223L556 222L545 225L534 233L510 244L473 273L420 287L399 325L470 324L479 302L509 296L525 283L530 287L534 297L567 291L585 269L586 275L615 281L625 281L654 286L654 278L645 241L646 230L656 205L656 199Z","t":"pue","alta":1},{"n":"San Cristóbal Texcalucan","c":[19.40249,-99.33546],"p":"M473 273L452 261L432 255L424 250L432 245L431 240L437 241L439 236L446 236L447 233L461 235L460 231L466 219L458 212L459 205L453 203L456 191L454 183L428 195L402 200L374 191L368 203L371 230L389 258L389 268L387 273L404 280L412 280L420 287L473 273Z","t":"pue","alta":1},{"n":"San Fernando","c":[19.38505,-99.28353],"p":"M760 316L757 314L747 317L748 306L732 296L727 296L725 302L726 317L719 330L716 342L717 357L711 368L704 371L696 381L704 386L706 395L707 393L717 395L723 392L723 385L727 380L731 381L737 370L743 369L754 364L752 361L762 332L760 316Z","t":"col"},{"n":"San Francisco Ayotuxco","c":[19.36552,-99.36316],"p":"M316 409L269 439L118 482L132 484L142 488L152 495L155 504L161 506L165 504L170 506L202 507L211 511L219 511L234 517L291 503L292 498L288 499L286 493L296 488L299 483L307 479L333 474L335 471L339 471L342 466L337 443L336 443L333 435L325 426L316 409Z","t":"pue","alta":1},{"n":"San Francisco Dos Ríos","c":[19.37839,-99.33455],"p":"M437 325L427 346L420 352L416 365L406 372L374 377L368 367L338 363L321 374L316 409L325 426L333 435L336 443L337 443L342 466L343 464L347 465L349 461L353 462L355 460L362 459L362 456L370 457L376 451L420 454L414 443L422 420L440 407L448 396L460 386L474 392L480 414L539 407L543 395L479 302L470 324L437 325Z","t":"pue","alta":1},{"n":"San Jacinto","c":[19.36851,-99.32092],"p":"M553 440L557 404L552 397L543 395L539 407L480 414L479 418L477 420L462 423L463 427L468 428L468 434L463 445L452 458L463 468L471 479L470 490L474 501L477 502L487 512L499 516L510 522L516 523L522 519L507 505L514 484L523 481L526 471L530 467L539 470L553 440Z","t":"ran","alta":1},{"n":"San José Huiloteapan","c":[19.39701,-99.34731],"p":"M361 146L322 163L278 163L290 296L321 374L338 363L368 367L374 377L406 372L416 365L420 352L427 346L437 325L399 325L420 287L412 280L404 280L387 273L389 268L389 258L371 230L368 203L383 177L374 170L361 146Z","t":"ran","alta":1},{"n":"San Juan Yautepec","c":[19.33721,-99.34247],"p":"M418 567L415 568L404 556L398 557L394 554L393 552L390 552L389 548L383 545L377 555L371 559L369 558L367 545L357 554L347 558L350 573L349 582L345 588L339 588L338 586L327 588L319 616L317 633L308 651L303 676L287 701L292 706L301 707L313 728L310 735L313 742L321 747L330 757L335 758L335 762L348 768L353 780L427 697L436 678L443 638L446 636L452 626L461 603L457 600L460 592L455 576L446 564L445 559L442 557L430 578L425 578L418 567Z","t":"pue","alta":1},{"n":"San Ramón","c":[19.37284,-99.33046],"p":"M480 414L474 392L460 386L448 396L440 407L422 420L414 443L420 454L452 458L455 453L463 445L468 434L468 428L463 427L462 423L477 420L479 418L480 414Z","t":"ran","alta":1},{"n":"Santa Cruz Ayotuxco","c":[19.38875,-99.37581],"p":"M173 467L269 439L316 409L321 374L290 296L278 163L247 169L228 174L186 195L118 208L63 252L21 280L13 317L7 358L5 405L130 417L173 467Z","t":"pue","alta":1},{"n":"Santiago Yancuitlalpan","c":[19.38504,-99.30811],"p":"M654 286L625 281L615 281L586 275L585 269L567 291L534 297L530 287L525 283L509 296L479 302L543 395L552 397L557 404L553 440L567 441L576 433L585 433L595 420L602 399L611 393L621 396L625 398L621 406L627 432L627 439L625 445L630 450L636 442L641 427L638 396L640 387L647 380L653 361L658 339L654 286Z","t":"pue","alta":1},{"n":"Segundo Cuartel, Barrio San Miguel","c":[19.35908,-99.35689],"p":"M295 526L312 504L307 498L312 497L309 495L309 489L311 489L299 483L296 488L286 493L288 499L292 498L291 503L268 509L273 519L267 528L268 535L264 536L261 550L256 556L251 559L252 562L258 561L271 538L277 531L276 536L287 522L295 526Z","t":"cab","alta":1},{"n":"Tercer Cuartel, Barrio de Santiago","c":[19.36393,-99.34812],"p":"M299 483L311 489L326 488L332 492L325 494L337 511L333 523L337 520L345 511L345 506L348 506L345 485L338 487L338 486L343 480L354 482L362 470L380 457L382 455L381 450L376 451L370 457L362 456L362 459L355 460L354 462L349 461L347 465L343 464L339 471L335 471L333 474L307 479L299 483Z","t":"cab","alta":1},{"n":"Tierra y Libertad","c":[19.40881,-99.27804],"p":"M769 188L767 186L763 191L760 188L752 196L750 194L748 196L756 203L772 195L782 196L778 191L778 182L769 188Z","t":"col"},{"n":"Trejo","c":[19.40673,-99.30969],"p":"M560 193L557 205L534 217L523 213L479 217L494 256L510 244L534 233L545 225L556 222L564 223L578 221L581 216L589 216L593 214L627 209L656 199L641 155L636 164L626 169L620 179L612 181L606 188L586 183L581 187L572 185L566 187L562 188L560 193Z","t":"col","alta":1},{"n":"Valle de las Palmas","c":[19.39246,-99.28162],"p":"M726 287L727 296L732 296L748 306L747 317L757 314L760 316L760 311L759 303L750 290L740 290L736 283L733 282L726 287Z","t":"otra"},{"n":"Zacamulpa","c":[19.35697,-99.33073],"p":"M499 516L487 512L477 502L474 501L470 490L471 479L422 497L405 533L419 558L420 565L418 567L425 578L430 578L442 557L445 559L446 564L455 576L458 585L460 579L461 575L457 570L458 558L460 552L466 545L472 548L488 521L499 516Z","t":"pue","alta":1}];
+/* ---------- Sedes, colonia y ruta en transporte público ----------
+   No hay datos públicos de rutas de camión: la app calcula distancia y tiempo ESTIMADOS
+   y abre Google Maps en modo transporte público, que muestra qué camión o combi tomar. */
+const toRad=d=>d*Math.PI/180;
+function kmLineal(a,b){const dLa=toRad(b[0]-a[0]),dLo=toRad(b[1]-a[1]);const h=Math.sin(dLa/2)**2+Math.cos(toRad(a[0]))*Math.cos(toRad(b[0]))*Math.sin(dLo/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+const myCol=()=>S.col!=null?COLONIAS[S.col]:null;
+function trip(k){
+  const t=tripEst(k);if(!t)return t;
+  const m=guiaMin(k);if(!m)return t;
+  const lo=Math.round(m.min/5)*5;
+  return {km:t.km,walk:m.walk,lo,hi:lo+(m.walk?10:15),guia:true};
+}
+function guiaMin(k){
+  const G=guiaPara(k);if(!G||G.tipo==='misma')return null;
+  if(G.tipo==='cab')return {walk:true,min:G.pie};
+  const g=G.g,base=g.l.length?g.min:g.pie;if(!base)return null;
+  return G.tipo==='uris'?{walk:false,min:base+GUIA_URIS.min}:{walk:!g.l.length,min:base};
+}
+function tripEst(k){
+  const col=myCol(),sd=SEDES[k];if(!col||!sd||!sd.ll)return null;
+  const km=kmLineal(col.c,sd.ll)*1.4;                       // por calle ≈ 1.4 × línea recta
+  if(km<1.3){const w=Math.max(5,Math.round(km/4.5*60/5)*5);return {km,walk:true,lo:w,hi:w+10}}
+  const lo=Math.round((12+km/16*60)/5)*5;                    // 12 min de caminar y esperar + 16 km/h en camión
+  return {km,lo,hi:lo+Math.max(10,Math.round(lo*.4/5)*5)};
+}
+const kmTxt=km=>km<10?km.toFixed(1).replace('.0',''):Math.round(km)+'';
+const rng=tr=>tr.hi<60?`${tr.lo} a ${tr.hi} min`:`${minTxt(tr.lo)} a ${minTxt(tr.hi)}`;
+const rngVoz=tr=>rng(tr).replace(/(\d+) h/g,(_,h)=>h==='1'?'una hora':h+' horas').replace(/ min/g,' minutos').replace(/horas? (\d)/g,(a,d)=>a.replace(' '+d,' y '+d));
+const tripTxt=tr=>tr.walk?`🚶 ${rng(tr)} a pie`:`🚌 ${rng(tr)}`;
+function sedesOrden(s){
+  const L=s.sedes.map((k,i)=>({k,i,tr:trip(k)}));
+  if(myCol())L.sort((a,b)=>(a.tr?a.tr.km:1e9)-(b.tr?b.tr.km:1e9)||a.i-b.i);
+  return L;
+}
+const nearest=s=>sedesOrden(s)[0].k;
+function routeURL(k,fromCol){
+  const sd=SEDES[k],col=myCol();
+  const dest=sd.ll?sd.ll.join(','):sd.q?encodeURIComponent(sd.q):null;if(!dest)return null;
+  /* Sin origen, Google Maps usa la ubicación actual del celular (GPS, si la persona da permiso).
+     Con colonia, el origen es el centro de la localidad tal como la conoce Google (plaza, iglesia o delegación). */
+  const o=fromCol&&col?'&origin='+(col.t==='cab'?col.c.join(','):encodeURIComponent(col.n+', Huixquilucan, Estado de México')):'';
+  return `https://www.google.com/maps/dir/?api=1${o}&destination=${dest}&travelmode=transit`;
+}
+const telHref=t=>'tel:'+t.replace(/\D/g,'');
+/* Por ahora, como ejemplo, solo se pueden elegir las colonias de la zona alta (cabecera, pueblos y rancherías). */
+const COL_GRUPOS=[['cab','🏛️ Cabecera municipal (barrios)'],['pue','⛪ Pueblos'],['ran','🌲 Rancherías'],['col','🏘️ Colonias']];
+const colAlta=t=>COLONIAS.map((c,i)=>[c,i]).filter(([c])=>c.alta&&c.t===t);
+function colPicker(){
+  const col=myCol();
+  if(col)return `<div class="colsel"><span>🏠 Estás en <b>${col.n}</b></span><button class="chip" data-act="colChange">Cambiar</button></div>`;
+  return `<div class="colpick"><p class="cp-h"><b>¿En qué colonia estás?</b> <span class="muted">Tócala en la lista. Así te decimos qué sede te queda más cerca y cómo llegar en transporte público.</span></p>
+    <p class="cp-zona">📍 Zona alta de Huixquilucan · ${COLONIAS.filter(c=>c.alta).length} colonias</p>
+    <div class="colres" role="radiogroup" aria-label="Colonias de la zona alta de Huixquilucan">${COL_GRUPOS.map(([t,l])=>{const L=colAlta(t);return L.length?`<h4>${l}</h4><div class="cp-grid">${L.map(([c,i])=>`<button role="radio" aria-checked="false" data-act="col" data-v="${i}">${c.n}</button>`).join('')}</div>`:''}).join('')}</div></div>`;
+}
+function mapa(L,selK){
+  const col=myCol();if(!col)return '';
+  const P=ll=>[(ll[1]-PROJ.minLon)*PROJ.cos*PROJ.k,(PROJ.maxLat-ll[0])*PROJ.k];
+  const o=P(col.c),sel=SEDES[selK];
+  const pins=L.map((x,i)=>({x,i,sd:SEDES[x.k]})).filter(p=>p.sd.ll).sort((a,b)=>(a.x.k===selK)-(b.x.k===selK));
+  return `<svg class="mapa" viewBox="0 0 ${PROJ.W} ${PROJ.H}" role="img" aria-label="Mapa de Huixquilucan: tu colonia ${col.n} y las sedes">
+    <g class="cols">${COLONIAS.map((c,i)=>`<path d="${c.p}"${i===S.col?' class="me"':c.alta?'':' class="fuera"'}/>`).join('')}</g>
+    ${sel&&sel.ll?(()=>{const d=P(sel.ll);return `<line class="ln" x1="${o[0].toFixed(0)}" y1="${o[1].toFixed(0)}" x2="${d[0].toFixed(0)}" y2="${d[1].toFixed(0)}"/>`})():''}
+    <g class="home"><circle cx="${o[0].toFixed(0)}" cy="${o[1].toFixed(0)}" r="30"/><text x="${(o[0]-62).toFixed(0)}" y="${o[1].toFixed(0)}">Tú</text></g>
+    ${pins.map(({x,i,sd})=>{const p=P(sd.ll),on=x.k===selK;return `<g class="pin${on?' on':''}" data-act="sede" data-v="${x.k}"><title>${i+1}. ${sd.n}</title><circle cx="${p[0].toFixed(0)}" cy="${p[1].toFixed(0)}" r="${on?46:38}"/><text x="${p[0].toFixed(0)}" y="${p[1].toFixed(0)}">${i+1}</text></g>`}).join('')}
+  </svg>
+  <div class="legend"><span><i class="lg-h"></i> Tu colonia</span><span><i class="lg-p"></i> Sede (número de la lista)</span><span><i class="lg-l"></i> Distancia en línea recta</span></div>`;
+}
+/* ---------- Guía de combis (zona alta → Complejo DIF Central) ----------
+   l: combis en orden, tal como las nombra Google Maps · sube: parada donde se toma la primera
+   cam: minutos caminando en total · min: viaje total aprox. (consulta a las 10:00 a.m. de un día entre semana)
+   of: ruta oficial del Plan de Desarrollo Municipal 2025-2027 (tabla "Capacidad de cobertura de los Transportes", p. 147)
+   Consulta en Google Maps: 9 de diciembre de 2026. Falta verificar en campo con promotores del DIF. */
+const GUIA_FECHA='9 de diciembre de 2026';
+const GUIA_BAJA='en el Auditorio del DIF (Complejo DIF Central), sobre la carretera Huixquilucan–San Ramón';
+const GUIA={
+  'Santa Cruz Ayotuxco':{l:['Huixquilucan – Llano Grande','Huixquilucan – Jesús del Monte'],sube:'Llano Grande',cam:41,min:108,of:'Ruta 4 (autobús): Cabecera Municipal – Santa Cruz Ayotuxco',alt:'Cuatro Caminos – Santa Cruz'},
+  'San Francisco Ayotuxco':{l:['Huixquilucan – Aguacate'],min:54,alt:'Huixquilucan – San Francisco por Abajo'},
+  'San Juan Yautepec':{l:['Huixquilucan – Tepozanes'],sube:'Kínder Carlos Pellicer',cam:18,min:32,of:'Ruta 15: Cabecera Municipal – San Juan Yautepec',alt:'Huixquilucan – Cerrito'},
+  'Ignacio Allende':{l:['Huixquilucan – Marquesa Allende'],sube:'Calle 16 de Septiembre',cam:28,min:42,of:'Ruta 15: Cabecera Municipal – Ignacio Allende',alt:'Huixquilucan – Palacio'},
+  'El Palacio':{l:['Huixquilucan – Palacio'],sube:'Calle Palma',cam:18,min:32},
+  'Zacamulpa':{l:['Observatorio – Huixquilucan'],sube:'Escuela Primaria Justo Sierra',cam:15,min:49,of:'Ruta 15: Cabecera Municipal – Zacamulpa',alt:'Huixquilucan – Tepozanes'},
+  'San Francisco Dos Ríos':{l:['Huixquilucan – Lumbrera vía Dos Ríos'],sube:'Parroquia Reina de las Américas',cam:18,min:35,of:'Ruta 9 (combi): Cabecera Municipal – San Francisco Dos Ríos',alt:'Huixquilucan – Aguacate'},
+  'Santiago Yancuitlalpan':{l:['Huixquilucan – Jesús del Monte'],sube:'Delegación Municipal de Santiago, Av. México',cam:3,min:41},
+  'San Bartolomé Coatepec':{l:['Huixquilucan – Jesús del Monte'],sube:'Iglesia de Santiago Yancuitlalpan, Av. México',cam:43,min:81,alt:'Cuatro Caminos – Huixquilucan Dos Ríos'},
+  'La Magdalena Chichicaspa':{l:['Cuatro Caminos – Manzana','Cuatro Caminos – Huixquilucan Dos Ríos'],sube:'Calle Canoa y carretera Huixquilucan–Naucalpan',cam:43,min:139},
+  'San Cristóbal Texcalucan':{l:['Cuatro Caminos – Huixquilucan Dos Ríos'],sube:'Canal, carretera Huixquilucan–Naucalpan',cam:67,min:150},
+  'Agua Bendita':{l:['Huixquilucan – San Francisco por Abajo','Huixquilucan – Aguacate'],sube:'Delegación Municipal de Agua Bendita',cam:7,min:51},
+  'Agua Blanca':{l:['Huixquilucan – Laurel'],sube:'El Laurel',cam:24,min:46},
+  'El Laurel':{l:['Huixquilucan – Laurel'],sube:'Calle Sor Juana Inés de la Cruz y Camino al Laurel',cam:22,min:40,of:'Ruta 15: Cabecera Municipal – El Laurel'},
+  'El Cerrito':{l:['Huixquilucan – Cerrito'],sube:'Calle Plan de Guadalupe',cam:20,min:30,pie:34},
+  'El Plan':{l:['Huixquilucan – Jesús del Monte'],min:38,pie:29,of:'Ruta 15: Cabecera Municipal – El Plan'},
+  'La Cañada':{l:['Huixquilucan – Marquesa Allende'],sube:'Primaria Melchor Múzquiz',cam:19,min:43,of:'Ruta 15: Cabecera Municipal – La Cañada',alt:'Huixquilucan – Marquesa Atlapulco'},
+  'Llano Grande':{l:['Huixquilucan – Llano Grande','Huixquilucan – Jesús del Monte'],sube:'Escuela Primaria Lázaro Cárdenas del Río',cam:12,min:68,of:'Ruta 9 (autobús): Cabecera Municipal – Llano Grande'},
+  'Piedra Grande':{l:['Huixquilucan – Piedra Grande','Huixquilucan – Jesús del Monte'],sube:'Escuela Primaria de Piedra Grande',cam:5,min:60,of:'Ruta 9 (combi): Cabecera Municipal – Piedra Grande'},
+  'San Jacinto':{l:['Tacubaya – Huixquilucan'],sube:'Módulo de Policía de San Jacinto',cam:23,min:51,alt:'Observatorio – Huixquilucan'},
+  'San José Huiloteapan':{l:['Huixquilucan – Lumbrera vía Dos Ríos'],sube:'Parroquia Reina de las Américas',cam:63,min:79,of:'Ruta 4 (autobús): Cabecera Municipal – San José Huiloteapan'},
+  'San Ramón':{l:[],pie:13},
+  'La Glorieta':{l:['Cuatro Caminos – Xochicuatla (Libre)','Cuatro Caminos – Huixquilucan Dos Ríos','Huixquilucan – Jesús del Monte'],sube:'Camino a Santa Cruz',cam:17,min:145,of:'Ruta 9 (combi): Cabecera Municipal – La Glorieta'},
+  'El Guarda':{l:['Cuatro Caminos – Guarda','Cuatro Caminos – Huixquilucan Dos Ríos','Huixquilucan – Jesús del Monte'],sube:'El Guarda',cam:9,min:142},
+  'El Hielo':{l:['Cuatro Caminos – Xochicuatla (Libre)','Cuatro Caminos – Huixquilucan Dos Ríos'],sube:'Av. Principal y carretera federal Naucalpan–Toluca',cam:35,min:134,alt:'Cuatro Caminos – Chimalpa Hielo La Cumbre'},
+  'El Arenal':{l:['Cuatro Caminos – Huixquilucan Dos Ríos'],sube:'Transmisiones Automáticas, sobre la carretera',cam:33,min:80},
+  'Trejo':{l:['Cuatro Caminos – Huixquilucan Dos Ríos'],sube:'Transmisiones Automáticas, sobre la carretera',cam:31,min:79},
+  'El Mirador':{l:['Cuatro Caminos – Huixquilucan Dos Ríos'],sube:'Canal, carretera Huixquilucan–Naucalpan',cam:51,min:134}
+};
+/* En la Cabecera (barrios): combis que salen hacia el DIF, según Google Maps */
+const GUIA_CAB=['Huixquilucan – Jesús del Monte','Huixquilucan – Aguacate','Huixquilucan – Laurel'];
+/* Del Complejo DIF Central a la URIS San Fernando (Google Maps, 10:00 a.m.): */
+const GUIA_URIS={l:['Huixquilucan – Jesús del Monte','Yaqui – Santiago Escuela Cebadatla','Tacubaya – San Fernando'],sube:'Auditorio del DIF Huixquilucan',min:76};
+/* CDC que están dentro de una colonia de la zona alta */
+const CDC_COL={hielo:'El Hielo',guarda:'El Guarda',magdalena:'La Magdalena Chichicaspa'};
+const COMPLEJO=['cris','rosa','apoyos','dad'];
+const minTxt=m=>m>=60?`${Math.floor(m/60)} h${m%60?' '+m%60+' min':''}`:`${m} min`;
+const comb=l=>`<b class="cb">🚐 ${l}</b>`;
+const plano=h=>h.replace(/<\/b><b class="cb">/g,' / ').replace(/<b class="cb">/g,' ').replace(/🚐 /g,'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+/* Devuelve la guía para ir de la colonia elegida a la sede k, o null si aún no hay */
+function guiaPara(k){
+  const col=myCol();if(!col||!col.alta)return null;
+  if(CDC_COL[k]===col.n)return {tipo:'misma'};
+  const sd=SEDES[k];
+  if(col.t==='cab'){
+    const km=kmLineal(col.c,DIF_LL)*1.4,pie=Math.max(5,Math.round(km/4.5*60/5)*5);
+    if(COMPLEJO.includes(k))return {tipo:'cab',km,pie};
+    if(k==='uris')return {tipo:'uris',g:{l:[],pie}};
+    return null;
+  }
+  const g=GUIA[col.n];if(!g)return null;
+  if(COMPLEJO.includes(k))return {tipo:'dif',g};
+  if(k==='uris')return {tipo:'uris',g};
+  return null;
+}
+/* Cuántas combis hay que tomar (0 = caminando); null si no hay guía */
+function nCombis(k){
+  const G=guiaPara(k);if(!G)return null;
+  if(G.tipo==='misma'||G.tipo==='cab')return 0;
+  return G.g.l.length+(G.tipo==='uris'?GUIA_URIS.l.length:0);
+}
+const combisTxt=n=>n===0?'🚶 Caminando':`🚐 ${n} combi${n>1?'s':''}`;
+function guiaVoz(id,k){
+  const G=guiaPara(k);if(!G)return '';
+  return 'Para llegar: '+guiaPasos(G).map(p=>plano(p).replace(/–/g,' ').replace(/ \/ /g,', ')+'.').join(' ').replace(/\.\./g,'.').replace(/ min\b/g,' minutos');
+}
+function guiaPasos(G,destino){
+  const pasos=[];
+  if(G.tipo==='misma')return [`La sede está en tu misma comunidad. Puedes llegar caminando; si no sabes dónde queda, llama antes de ir.`];
+  if(G.tipo==='cab'){
+    pasos.push(`Estás en la Cabecera: el DIF queda a unos <b>${G.pie} min caminando</b>.`);
+    pasos.push(`Si prefieres combi, toma cualquiera de estas, que pasan por el DIF:${GUIA_CAB.map(comb).join('')}`);
+    pasos.push(`Bájate ${GUIA_BAJA}.`);
+    return pasos;
+  }
+  const g=G.g;
+  if(!g.l.length){
+    if(G.tipo!=='uris')return [`Puedes llegar caminando: unos <b>${g.pie} min</b> hasta el DIF, sobre la carretera Huixquilucan–San Ramón.`];
+    pasos.push(`Camina al Auditorio del DIF, sobre la carretera Huixquilucan–San Ramón (unos <b>${g.pie} min</b>).`);
+  }else{
+    if(g.pie)pasos.push(`Está cerca: caminando son unos <b>${g.pie} min</b>. Si prefieres combi, sigue estos pasos.`);
+    pasos.push(g.sube?`Camina a la parada: <b>${g.sube}</b>.${g.cam>=30?` <span class="warn">Google calcula unos ${g.cam} min caminando en total: pregunta en tu comunidad si hay una parada más cerca.</span>`:''}`:`Ve a la parada de combis de tu comunidad.`);
+    g.l.forEach((l,i)=>pasos.push(i===0?`Sube a la combi que dice:${comb(l)}`:`Pregúntale al chofer dónde bajarte para cambiar a la combi que dice:${comb(l)}`));
+    if(G.tipo==='uris')pasos.push(`Bájate en el Auditorio del DIF, en la Cabecera. Ahí empieza la segunda parte del viaje.`);
+  }
+  if(G.tipo==='uris'){
+    GUIA_URIS.l.forEach((l,i)=>pasos.push(i===0?`Sube a la combi que dice:${comb(l)}`:`Cambia a la combi que dice:${comb(l)}`));
+    pasos.push(`Bájate en la Av. San Fernando, en el CDC San Fernando (ahí está la URIS).`);
+  }else pasos.push(`Bájate ${GUIA_BAJA}.`);
+  return pasos;
+}
+function guiaHTML(id,k){
+  const G=guiaPara(k),col=myCol(),sd=SI(id,k);
+  if(!col||!col.alta)return '';
+  if(!G)return `<div class="guia none"><h3>🚐 Qué combi tomar</h3><p class="muted" style="margin:.2em 0 0">Todavía no tenemos la guía de combis de ${col.n} a esta sede. Toca <b>Ver ruta</b>: Google Maps te dice cuál tomar.</p></div>`;
+  const g=G.g,total=G.tipo==='uris'?(g.min||0)+GUIA_URIS.min:(g&&g.min);
+  const lejos=G.tipo==='uris'&&SV[id].sedes.some(x=>COMPLEJO.includes(x));
+  return `<div class="guia"><h3>🚐 Qué combi tomar desde ${col.n}</h3>
+    ${lejos?`<p class="note warnbox">⚠️ Desde la zona alta, la URIS queda lejos: son ${g.l.length+GUIA_URIS.l.length} combis${total?` y cerca de ${minTxt(total)}`:''}. El CRIS da este mismo servicio y te queda más cerca.</p>`:''}
+    <ol class="gsteps">${guiaPasos(G).map(p=>`<li>${p}</li>`).join('')}</ol>
+    ${total&&G.tipo!=='uris'&&g.l.length?`<p class="gmeta">⏱️ Viaje total: unas <b>${minTxt(total)}</b>, contando caminar y esperar.</p>`:''}
+    ${g&&g.alt&&G.tipo==='dif'?`<p class="gmeta">🔁 Otra combi que también te sirve:${comb(g.alt)}</p>`:''}
+    ${g&&g.of&&G.tipo!=='uris'?`<p class="gof">📋 <b>Ruta oficial:</b> ${g.of}. <small>Fuente: Plan de Desarrollo Municipal 2025-2027.</small></p>`:''}
+    <button class="btn ghost block" data-act="askDriver" data-v="${k}">🗣️ Pregúntale al chofer</button>
+    <p class="tip">Nombres de las combis según Google Maps (consulta del ${GUIA_FECHA}, 10:00 a.m.). Pueden cambiar: confírmalo con el chofer. Pendiente de verificar en campo con promotores del DIF.</p>
+  </div>`;
+}
+function guiaTexto(id,k){
+  const G=guiaPara(k);if(!G)return '';
+  return guiaPasos(G).map((p,i)=>`${i+1}. ${plano(p)}`).join('\n');
+}
+
+function ruta(id,k){
+  const sd=SI(id,k),tr=trip(k),col=myCol(),uGps=routeURL(k,false),uCol=routeURL(k,true);
+  return `<div class="route"><h3>🚌 Cómo llegar en transporte público</h3>
+    ${col?(tr?`<p>Desde <b>${col.n}</b>: unos <b>${kmTxt(tr.km)} km</b> por calle.</p>`
+      :`<p>Esta sede todavía no tiene ubicación oficial en el mapa. <b>Llama antes de ir</b> para que te digan cómo llegar.</p>`)
+      :`<p class="muted">Elige tu colonia arriba para ver qué combi tomar.</p>`}
+    ${guiaHTML(id,k)}
+    ${uGps?`<div class="rbtns">
+      <a class="btn primary" href="${uGps}" target="_blank" rel="noopener">📍 Ver ruta desde donde estoy ahora</a>
+      ${col?`<a class="btn ghost" href="${uCol}" target="_blank" rel="noopener">🏠 Ver ruta desde el centro de ${col.n}</a>`:''}</div>
+    <p class="tip">📍 <b>Desde donde estoy ahora</b> usa la ubicación de tu celular: Google Maps te pide permiso la primera vez. 🏠 <b>Desde el centro de tu colonia</b> sirve si no estás en casa o no quieres compartir tu ubicación. Si no encuentras la sede, llama al <a href="${telHref(sd.t)}">${sd.t}</a>.</p>`:''}
+  </div>`;
+}
+function sedeDetalle(id,k){
+  const s=SV[id],sd=SI(id,k);
+  return `<div class="sx-d">
+    ${sd.nota?`<p class="note">ℹ️ ${sd.nota}</p>`:''}
+    <ul class="info">
+      <li>📍 <span>${sd.a}${sd.c?`<br><small class="muted">${sd.c}</small>`:''}</span></li>
+      <li>🕘 <span>${sd.h.replace(' · ','<br>')}</span></li>
+      <li>📞 <span><a href="${telHref(sd.t)}">${sd.t}</a>${sd.ext?' '+sd.ext:''}${sd.t2?` · <a href="${telHref(sd.t2)}">${sd.t2}</a>`:''}</span></li>
+      <li>💲 <span>${s.costo}</span></li>
+      <li>⏱️ <span>${s.tiempo}</span></li>
+    </ul>
+    ${ruta(id,k)}
+  </div>`;
+}
+function dondeVoy(f){
+  const s=SV[f.id],L=sedesOrden(s),col=myCol(),near=col&&L[0].tr?L[0].k:null;
+  const NC=Object.fromEntries(L.map(x=>[x.k,nCombis(x.k)])),ncs=Object.values(NC).filter(n=>n!=null),minC=ncs.length?Math.min(...ncs):null;
+  const facil=minC!=null&&ncs.filter(n=>n===minC).length===1&&ncs.length>1?L.find(x=>NC[x.k]===minC).k:null;
+  return `<section class="card dv"><h2>¿A dónde voy?</h2>
+    ${colPicker()}
+    <p class="muted dv-intro">${L.length>1?`<b>${L.length} sedes</b> dan este servicio. ${col?'Van de la más cercana a la más lejana.':'Elige tu colonia para saber cuál te queda más cerca.'} Toca una para ver sus datos y cómo llegar.`:'Este servicio solo se da en esta sede:'}</p>
+    ${mapa(L,f.sede)}
+    <div role="radiogroup" aria-label="Sedes que dan este servicio">${L.map((x,i)=>{const sd=SI(f.id,x.k),on=x.k===f.sede;
+      return `<div class="sx${on?' on':''}"><button class="sx-h" data-act="sede" data-v="${x.k}" role="radio" aria-checked="${on}">
+        <span class="sx-n">${i+1}</span><span class="sx-t"><b>${sd.n}</b><small>${sd.c||''}</small>
+        <span class="sx-b">${near===x.k&&L.length>1?'<span class="badge g">⭐ La más cercana</span>':''}${facil===x.k?'<span class="badge g">👍 La más fácil de llegar</span>':''}${NC[x.k]!=null?`<span class="badge gu">${combisTxt(NC[x.k])}</span>`:''}${x.tr?`<span class="badge km">${tripTxt(x.tr)} · ${kmTxt(x.tr.km)} km</span>`:sd.pc?`<span class="badge">${sd.pc}</span>`:''}</span></span>
+        <span class="radio" aria-hidden="true"></span></button>${on?sedeDetalle(f.id,x.k):''}</div>`}).join('')}</div>
+  </section>`;
+}
+
 /* ---------- Ficha ---------- */
 function openFicha(id,ctx={}){
   const s=SV[id];
-  const sede=ctx.sede&&s.sedes.includes(ctx.sede)?ctx.sede:(S.mode==='promotor'&&s.sedes.includes(S.zona)?S.zona:s.sedes[0]);
+  const sede=ctx.sede&&s.sedes.includes(ctx.sede)?ctx.sede:(S.col!=null?nearest(s):s.sedes[0]);
   S.f={id,para:ctx.para||(S.quien==='yo'?'Para ti':'Para tu familiar'),text:ctx.text||'',note:ctx.note||'',
-       extra:(ctx.extra||[]).filter(x=>x!==id),comm:!!ctx.comm||id==='audicion'||id==='lenguaje',folio:ctx.folio||folio(),sede};
+       extra:(ctx.extra||[]).filter(x=>x!==id),comm:!!ctx.comm||id==='audicion'||id==='lenguaje'||id==='lenguajeAd',folio:ctx.folio||folio(),sede,pick:!!ctx.sede};
   go('ficha');
 }
 function ficha(){
-  const f=S.f,s=SV[f.id],sd=SEDES[f.sede];
+  const f=S.f,s=SV[f.id];
   const falt=s.req.filter((_,i)=>!S.checks[f.id+i]).length;
   const saved=S.saved.some(x=>x.folio===f.folio);
   return `<button class="back" data-act="back">← Volver</button>
-  <div class="f-head" style="--tone:${s.color}">
+  <div class="f-head" style="--tone:${tone(s.color)}">
     <div class="f-ic">${s.icon}</div>
     <div><small>TU FICHA DE ORIENTACIÓN · FOLIO ${f.folio}</small><h1>${s.title}</h1><p class="f-para">👤 ${esc(f.para)}</p></div>
   </div>
@@ -799,11 +1207,7 @@ function ficha(){
       <ul class="checks">${s.req.map((r,i)=>{const on=!!S.checks[f.id+i];return `<li><button class="check ${on?'on':''}" data-act="check" data-k="${f.id+i}" aria-pressed="${on}"><span class="box">${on?'✓':''}</span><span>${r}</span></button></li>`}).join('')}</ul>
       <p class="tip">📎 Lleva el original y una copia de cada papel.</p></section>
   </div><div>
-    <section class="card"><h2>¿A dónde voy?</h2>
-      ${s.sedes.length>1?`<div class="chips" style="margin-bottom:10px">${s.sedes.map(k=>`<button class="chip ${k===f.sede?'on':''}" data-act="sede" data-v="${k}" aria-pressed="${k===f.sede}">Zona ${SEDES[k].z}${k==='cris'?' (CRIS)':''}</button>`).join('')}</div>`:`<p class="muted" style="margin:0 0 6px">Este servicio solo se da aquí:</p>`}
-      <h3>${sd.n}</h3>
-      <ul class="info"><li>📍 <span>${sd.a}</span></li><li>🕘 <span>${sd.h}</span></li><li>📞 <a href="tel:${sd.t.replace(/\s/g,'')}">${sd.t}</a></li><li>♿ <span>${sd.m}</span></li><li>💲 <span>${s.costo}</span></li><li>⏱️ <span>${s.tiempo}</span></li></ul>
-    </section>
+    ${dondeVoy(f)}
     <div class="acts">
       <button data-act="save" class="${saved?'':'hl'}"><span class="ai">${saved?'✅':'💾'}</span>${saved?'Guardada':'Guardar'}</button>
       <a href="https://wa.me/?text=${encodeURIComponent(fichaText())}" target="_blank" rel="noopener"><span class="ai">💬</span>WhatsApp</a>
@@ -813,14 +1217,14 @@ function ficha(){
       <button data-act="window"><span class="ai">🪟</span>Mostrar en ventanilla</button>
     </div>
     ${f.comm?`<button class="card promo" data-act="go" data-to="board"><span class="pi">🧩</span><span><b>¿Te ayudo a decirlo en la ventanilla?</b>Arma una frase con dibujos o usa una frase lista.</span></button>`:''}
-    ${f.extra.length?`<section class="card"><h2>También te puede servir</h2>${f.extra.map(id=>`<button class="mini" data-act="ficha" data-id="${id}" data-keep="1"><span class="mi" style="background:${SV[id].color}">${SV[id].icon}</span><span><b>${SV[id].title}</b><small>${SV[id].sub}</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>`:''}
+    ${f.extra.length?`<section class="card"><h2>También te puede servir</h2>${f.extra.map(id=>`<button class="mini" data-act="ficha" data-id="${id}" data-keep="1"><span class="mi" style="background:${tone(SV[id].color)}">${SV[id].icon}</span><span><b>${SV[id].title}</b><small>${SV[id].sub}</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>`:''}
     ${f.id!=='ts'?`<button class="btn ghost block" data-act="ficha" data-id="ts" data-keep="1">🤝 ¿Dudas? Hablar con trabajo social</button>`:''}
-    <p class="verif">✔️ Datos revisados por personal del DIF · Catálogo verificado el 08/12/2026<br><span>Prototipo con datos de demostración. Es orientación, no un diagnóstico.</span></p>
+    <p class="verif">✔️ Sedes, horarios y teléfonos del portal oficial del DIF Huixquilucan · consultado el 08/12/2026<br><span>Confirma por teléfono antes de ir. Tiempos de traslado estimados. Es orientación, no un diagnóstico.</span></p>
   </div></div>`;
 }
 function fichaText(){
-  const f=S.f,s=SV[f.id],sd=SEDES[f.sede];
-  return `*Ficha DIF Huixquilucan · ${s.title}*\nFolio: ${f.folio}\n${f.para}\n\n📍 ${sd.n}\n${sd.a}\n🕘 ${sd.h}\n📞 ${sd.t}\n\n*Qué hacer:*\n${s.pasos.map((p,i)=>`${i+1}. ${p}`).join('\n')}\n\n*Lleva:*\n${s.req.map(r=>'• '+r).join('\n')}\n\n(Prototipo: datos de demostración)`;
+  const f=S.f,s=SV[f.id],sd=SI(f.id,f.sede),tr=trip(f.sede),col=myCol(),u=routeURL(f.sede,true);
+  return `*Ficha DIF Huixquilucan · ${s.title}*\nFolio: ${f.folio}\n${f.para}\n\n📍 ${sd.n}\n${sd.a}\n🕘 ${sd.h}\n📞 ${sd.t}${sd.ext?' '+sd.ext:''}${sd.nota?'\nℹ️ '+sd.nota:''}${tr?`\n🚌 Desde ${col.n}: unos ${kmTxt(tr.km)} km, ${rng(tr)} ${tr.walk?'caminando':'en transporte público'} (${tr.guia?'según Google Maps':'estimado'})`:''}${guiaTexto(f.id,f.sede)?`\n\n*Qué combi tomar desde ${col.n}:*\n${guiaTexto(f.id,f.sede)}`:''}${u?`\n🗺️ Ruta en Google Maps: ${u}`:''}\n\n*Qué hacer:*\n${s.pasos.map((p,i)=>`${i+1}. ${p}`).join('\n')}\n\n*Lleva:*\n${s.req.map(r=>'• '+r).join('\n')}\n\n(Datos del portal oficial del DIF Huixquilucan. Confirma por teléfono antes de ir.)`;
 }
 
 /* ---------- Tablero ---------- */
@@ -874,14 +1278,19 @@ function discover(){
       <div class="chips"><button class="chip" data-act="sayEmo">🔊 Decirlo</button><button class="chip" data-act="emoToBoard">🧩 Agregar a mi frase</button></div></div></div>`:''}
     <p class="calm">Para niñas, niños y adultos. Sirve para platicar en familia o con terapeutas.</p>`;
   }else if(S.disc==='senas'){
-    body=`<h2>Señas para empezar</h2><p class="muted" style="margin-top:0">Aprende tus primeras señas de Lengua de Señas Mexicana con videos cortos.</p>
-    <div class="senas">${SENAS.map((s,i)=>`<button class="sena" data-act="sena" data-i="${i}"><div class="vid"><span class="play">▶</span><span>${s[0]} Video de 5 s</span><span style="opacity:.75">Intérprete del DIF</span></div><div class="st"><b>${s[1]}</b><small>${s[2]}</small></div></button>`).join('')}</div>
-    <p class="calm">Los videos los graba un intérprete certificado de LSM en el piloto. Aquí solo se muestra el espacio para cada uno.</p>`;
+    body=`<div class="game-hero"><small>Juego de Lengua de Señas Mexicana</small>
+      <h2>SEÑAS GAME</h2><p>Aprende LSM en situaciones de todos los días, con animaciones paso a paso de cada seña.</p>
+      <div class="game-stats"><span>🎮 4 niveles</span><span>✋ 32 señas animadas</span><span>🔤 27 letras</span><span>👀 Se juega sin sonido</span></div>
+      <button class="btn primary" data-act="game" data-v="jugar">▶ Jugar ahora</button></div>
+    <h3 style="margin:14px 0 8px">Lo que vas a aprender</h3>
+    <div class="levels">${LSM_GAME.niveles.map(([ic,t,n,d],k)=>`<button class="level" data-act="game" data-v="nivel-${k+1}"><span class="ln">${ic}</span><span><span class="lt">${t}</span><b>${n}</b><small>${d}</small></span></button>`).join('')}</div>
+    <div class="game-more"><button data-act="game" data-v="diccionario">📖 Diccionario LSM</button><button data-act="game" data-v="abecedario">🔤 Abecedario</button></div>
+    <p class="calm">Cada seña muestra la forma de la mano, dónde se hace, el movimiento y la expresión de la cara. Tu avance se guarda en este celular. Viene dentro de la app y funciona sin internet.<br>SEÑAS GAME · creado por un compañero del equipo «Todos podemos comunicarnos».</p>`;
   }else{
     body=`<h2>Conoce tu DIF</h2><p class="muted" style="margin-top:0">Toca una tarjeta para darle la vuelta y ver para qué sirve cada servicio.</p>
     <div class="flips">${ORDER.map(id=>{const s=SV[id];return `<div class="flip ${S.flip[id]?'on':''}"><div class="flip-in">
-      <button class="face front" style="background:${s.color}" data-act="flip" data-id="${id}" aria-label="${s.card}: ver qué es"><span>${s.icon}</span><b>${s.card}</b></button>
-      <div class="face back"><b>${s.icon} ${s.card}</b><span>${s.que}</span><span style="display:flex;gap:6px;margin-top:auto"><button class="btn ghost" data-act="flip" data-id="${id}">↺</button><button class="btn primary" data-act="ficha" data-id="${id}" style="flex:1">Ver ficha</button></span></div>
+      <button class="face front" style="background:${tone(s.color)}" data-act="flip" data-id="${id}" aria-label="${s.card}: ver qué es"><span>${s.icon}</span><b>${s.card}</b></button>
+      <div class="face back"><b>${s.icon} ${s.card}</b><span>${s.que}</span>${s.why?`<span class="why">💡 ${s.why}</span>`:''}<span style="display:flex;gap:6px;margin-top:auto"><button class="btn ghost" data-act="flip" data-id="${id}" aria-label="Voltear la tarjeta">↺ Cerrar</button><button class="btn primary" data-act="ficha" data-id="${id}" style="flex:1">Ver ficha</button></span></div>
     </div></div>`}).join('')}</div>`;
   }
   return `<h1>Descubre</h1><p class="lead">Para explorar a tu ritmo. Sin puntos, sin niveles, sin prisa.</p>
@@ -902,7 +1311,7 @@ function saved(){
   return `<h1>${promo?'Fichas del día':'Mis fichas'}</h1>
   <p class="lead">${promo?'Fichas que generaste en las visitas de hoy. Sin señal se guardan aquí y se envían al volver la conexión.':'Se guardan solo en este teléfono. Sin cuenta y sin contraseña.'}</p>
   ${promo?`<div class="stats"><div class="stat"><b>${S.saved.length}</b><small>Familias orientadas</small></div><div class="stat"><b>${pend}</b><small>Por enviar</small></div><div class="stat"><b>${new Set(S.saved.map(x=>x.id)).size}</b><small>Servicios distintos</small></div></div>`:''}
-  ${S.saved.length?`<div class="s-list">${S.saved.slice().reverse().map(x=>{const s=SV[x.id];return `<button class="mini" data-act="openSaved" data-folio="${x.folio}"><span class="mi" style="background:${s.color}">${s.icon}</span><span><b>${s.title}</b><small>${esc(x.para)} · ${SEDES[x.sede].n.split(' · ')[0]} · ${x.folio}</small>${promo?(x.sync?'<span class="badge g">Enviada</span>':'<span class="badge">Pendiente</span>'):''}</span><span aria-hidden="true">→</span></button>`}).join('')}</div>
+  ${S.saved.length?`<div class="s-list">${S.saved.slice().reverse().map(x=>{const s=SV[x.id];return `<button class="mini" data-act="openSaved" data-folio="${x.folio}"><span class="mi" style="background:${tone(s.color)}">${s.icon}</span><span><b>${s.title}</b><small>${esc(x.para)} · ${(SEDES[x.sede]||{n:'Sede'}).n.split(' · ')[0]} · ${x.folio}</small>${promo?(x.sync?'<span class="badge g">Enviada</span>':'<span class="badge">Pendiente</span>'):''}</span><span aria-hidden="true">→</span></button>`}).join('')}</div>
   <button class="btn ghost block" style="margin-top:10px" data-act="wipe">🗑️ Borrar todas las fichas de este dispositivo</button>`:
   `<div class="card" style="text-align:center"><div style="font-size:2.4em">📁</div><p>Todavía no tienes fichas guardadas.</p><button class="btn primary" data-act="go" data-to="home">Buscar un servicio</button></div>`}
   <h2 class="sec">Próximamente · Fase 2</h2>
@@ -914,10 +1323,10 @@ function saved(){
   </div>`;
 }
 
-/* ---------- Overlays ---------- */
+/* ---------- Ventanas encimadas ---------- */
 function sosButtons(){return `<a class="big-call c911" href="tel:911"><span class="n">📞</span><span>Llamar al 911<small>Emergencias · si estás en peligro ahora</small></span></a>
   <a class="big-call cvida" href="tel:8009112000"><span class="n">💚</span><span>Línea de la Vida · 800 911 2000<small>Apoyo emocional · 24 horas · gratis</small></span></a>
-  <div class="big-call cdif"><span class="n">🏛️</span><span>DIF · Oficinas centrales<small>${SEDES.centro.h} · ${SEDES.centro.t}</small></span></div>`}
+  <div class="big-call cdif"><span class="n">🏛️</span><span>DIF Huixquilucan · Complejo DIF Central<small>${H_DIF} · 55 8284 1740</small></span></div>`}
 function qrHTML(seed){
   let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;
   const rnd=()=>{h^=h<<13;h>>>=0;h^=h>>17;h^=h<<5;h>>>=0;return h/4294967296};
@@ -938,6 +1347,8 @@ function renderOv(){
   else if(S.ov==='qr'){h=`<div class="ov" data-act="closeOv"><div class="sheet" role="dialog" aria-modal="true" data-stop="1" style="text-align:center"><h2>Tu ficha en el celular</h2><p class="muted" style="margin:0">Escanéalo con la cámara para llevarte la ficha ${S.f.folio}.</p>${qrHTML(S.f.folio+S.f.id)}<p class="tip">QR de demostración. En el piloto abre la ficha sin guardar datos personales.</p><button class="btn primary block" data-act="closeOv">Listo</button></div></div>`}
   else if(S.ov==='full'){const d=S.ovData;h=`<div class="full ${S.rot?'rot':''}" role="dialog" aria-modal="true"><div class="fbar"><button class="btn ghost" data-act="closeOv">← Cerrar</button><button class="btn ghost" data-act="rot">🔄 Voltear para la otra persona</button><button class="btn primary" data-act="sayFull">🔊</button></div>
     <div class="fbody">${d.pics?`<div class="fpics">${d.pics}</div>`:''}<div class="ftext">${esc(d.text)}</div>${d.sub?`<div class="fsub">${esc(d.sub)}</div>`:''}</div></div>`}
+  else if(S.ov==='game'){h=`<div class="gameov" role="dialog" aria-modal="true" aria-label="SEÑAS GAME"><div class="gbar"><button class="btn ghost" data-act="closeOv">← Volver</button><b>🤟 SEÑAS GAME</b></div>
+    <div class="gwrap"><div class="gload">🤟 Cargando el juego…</div><iframe src="${LSM_GAME.url}#${S.ovData||'jugar'}" title="SEÑAS GAME: juego para aprender Lengua de Señas Mexicana" allow="autoplay; fullscreen" loading="eager" onload="this.previousElementSibling.remove()"></iframe></div></div>`}
   else if(S.ov==='voz'){
     const list=esVoices(),cur=useClaudeVoice()?null:currentVoice(),best=list[0];
     const lab={natural:'<span class="badge g">✨ Natural</span>',buena:'<span class="badge g">Buena</span>',basica:'<span class="badge">Básica</span>'};
@@ -1001,19 +1412,19 @@ function readScreen(){
 function updateTools(){const b=$('[data-act="read"]');if(b)b.setAttribute('aria-pressed',S.reading)}
 function resetSession(showAttract){
   stopSpeak();
-  Object.assign(S,{screen:'home',hist:[],query:'',result:null,f:null,checks:{},phrase:[],emo:null,flip:{},ov:null,rot:false,filter:'todas',big:false,hc:false,disc:'respira'});
+  Object.assign(S,{screen:'home',hist:[],query:'',result:null,f:null,checks:{},phrase:[],emo:null,flip:{},ov:null,rot:false,filter:'todas',col:null,big:false,disc:'respira'});
   S.breath.on=false;
   if(S.mode==='kiosk'){S.saved=[];persist()}
   S.attract=!!showAttract;shell();
 }
 function printFicha(){
-  const f=S.f,s=SV[f.id],sd=SEDES[f.sede];
+  const f=S.f,s=SV[f.id],sd=SI(f.id,f.sede),tr=trip(f.sede),col=myCol();
   $('#printArea').innerHTML=`<div class="pq">${qrHTML(f.folio+f.id)}</div><p style="margin:0;font-weight:700;color:#0E6E65">DIF Huixquilucan · Ficha de orientación · Folio ${f.folio}</p>
   <h1>${s.icon} ${s.title}</h1><p><b>${esc(f.para)}</b></p><p>${s.que}</p>
   <h3>Qué hacer</h3><ol>${s.pasos.map(p=>`<li>${p}</li>`).join('')}</ol>
   <h3>Papeles que debes llevar (original y copia)</h3><ul>${s.req.map((r,i)=>`<li>${S.checks[f.id+i]?'☑':'☐'} ${r}</li>`).join('')}</ul>
-  <h3>A dónde ir</h3><p><b>${sd.n}</b><br>${sd.a}<br>${sd.h}<br>Tel. ${sd.t}<br>${sd.m}</p>
-  <p style="font-size:10pt;color:#555;margin-top:18pt">Prototipo con datos de demostración · Orientación, no diagnóstico.</p>`;
+  <h3>A dónde ir</h3><p><b>${sd.n}</b><br>${sd.a}<br>${sd.h}<br>Tel. ${sd.t}${sd.ext?' '+sd.ext:''}${sd.nota?'<br>'+sd.nota:''}${tr?`<br>Desde ${col.n}: unos ${kmTxt(tr.km)} km · ${rng(tr)} (${tr.guia?'según Google Maps':'estimado'})`:''}${guiaTexto(f.id,f.sede)?`<br><b>Qué combi tomar:</b><br>${guiaTexto(f.id,f.sede).split(String.fromCharCode(10)).join('<br>')}`:''}</p>
+  <p style="font-size:10pt;color:#555;margin-top:18pt">Datos del portal oficial del DIF Huixquilucan · Confirma por teléfono · Orientación, no diagnóstico.</p>`;
   window.print();
 }
 document.addEventListener('click',e=>{
@@ -1037,7 +1448,7 @@ document.addEventListener('click',e=>{
     case 'openResult':{const r=S.result;openFicha(r.top,{para:r.para,text:r.text,extra:r.extra,comm:r.comm,note:r.answer&&r.answer!=='si'?'Pide también una valoración de audición: a veces un niño no habla porque no oye bien.':(r.caregiver?'Tu familiar también puede recibir apoyo. Trabajo social te orienta.':'')});break}
     case 'ficha':{const ctx={text:el.dataset.text||''};if(el.dataset.keep&&S.f)Object.assign(ctx,{para:S.f.para,text:S.f.text});else if(S.result&&ctx.text)ctx.para=S.result.para;openFicha(el.dataset.id,ctx);break}
     case 'check':S.checks[el.dataset.k]=!S.checks[el.dataset.k];{const st=$('#screen').scrollTop;render();$('#screen').scrollTop=st}break;
-    case 'sede':S.f.sede=v;{const st=$('#screen').scrollTop;render();$('#screen').scrollTop=st}break;
+    case 'sede':S.f.sede=v;S.f.pick=true;{const st=$('#screen').scrollTop;render();$('#screen').scrollTop=st}break;
     case 'save':{
       if(S.saved.some(x=>x.folio===S.f.folio)){toast('Esta ficha ya está guardada');break}
       S.saved.push({id:S.f.id,para:S.f.para,sede:S.f.sede,folio:S.f.folio,t:Date.now(),sync:!S.offline});persist();
@@ -1048,7 +1459,7 @@ document.addEventListener('click',e=>{
     case 'qr':S.ov='qr';renderOv();break;
     case 'readFicha':speak(fichaSpeech());break;
     case 'voice':S.ov='voz';renderOv();break;
-    case 'pickVoice':VOZ.name=el.dataset.v;try{localStorage.setItem('puente_voz',JSON.stringify(VOZ))}catch(e){}renderOv();speak('Hola, soy la voz de Puente. Te ayudo a encontrar tu servicio del DIF, paso a paso.');break;
+    case 'pickVoice':VOZ.name=el.dataset.v;try{localStorage.setItem('puente_voz',JSON.stringify(VOZ))}catch(e){}renderOv();speak('Hola, soy la voz de DIF Integra. Te ayudo a encontrar tu servicio del DIF, paso a paso.');break;
     case 'rate':VOZ.rate=+v;try{localStorage.setItem('puente_voz',JSON.stringify(VOZ))}catch(e){}renderOv();speak('Así voy a leer. ¿Te parece bien esta velocidad?');break;
     case 'window':S.ovData={pics:SV[S.f.id].icon,text:`Hola. Vengo por: ${SV[S.f.id].title}.`,sub:`Folio ${S.f.folio} · ${S.f.para}`};S.rot=false;S.ov='full';renderOv();break;
     case 'closeOv':S.ov=null;S.rot=false;renderOv();break;
@@ -1058,7 +1469,7 @@ document.addEventListener('click',e=>{
     case 'end':resetSession(true);break;
     case 'stay':S.ov=null;renderOv();break;
     case 'big':S.big=!S.big;$('#app').classList.toggle('big',S.big);el.setAttribute('aria-pressed',S.big);break;
-    case 'hc':S.hc=!S.hc;$('#app').classList.toggle('hc',S.hc);el.setAttribute('aria-pressed',S.hc);break;
+    case 'night':S.night=!S.night;try{localStorage.setItem('puente-night',S.night?'1':'0')}catch(e){}document.querySelector('meta[name=theme-color]').content=S.night?'#0F1A1E':'#0E6E65';{const sc=$('#screen').scrollTop;shell();$('#screen').scrollTop=sc}toast(S.night?'🌙 Modo noche':'☀️ Modo día');break;
     case 'read':readScreen();break;
     case 'cat':S.cat=v;render();break;
     case 'addP':S.phrase.push(BOARD[S.cat].p[+el.dataset.i]);{const st=$('#screen').scrollTop;render();$('#screen').scrollTop=st}break;
@@ -1074,17 +1485,21 @@ document.addEventListener('click',e=>{
     case 'emo':S.emo=v;render();break;
     case 'sayEmo':speak(EMOS[S.emo].say);break;
     case 'emoToBoard':S.phrase.push([EMOS[S.emo].e,EMOS[S.emo].say.toLowerCase()]);S.cat='siento';go('board');toast('Agregado a tu frase 🧩');break;
-    case 'sena':speak(SENAS[+el.dataset.i][1]);toast('▶ Aquí se reproduce el video de la seña “'+SENAS[+el.dataset.i][1]+'”');break;
-    case 'flip':S.flip[el.dataset.id]=!S.flip[el.dataset.id];el.closest('.flip').classList.toggle('on');break;
+    case 'game':S.ovData=el.dataset.v||'jugar';S.ov='game';renderOv();break;
+    case 'flip':{S.flip[el.dataset.id]=!S.flip[el.dataset.id];const fc=el.closest('.flip');fc.classList.toggle('on');if(S.flip[el.dataset.id])setTimeout(()=>fc.scrollIntoView({behavior:'smooth',block:'nearest'}),120);break}
+    case 'askDriver':{const sd=SEDES[v],dest=COMPLEJO.includes(v)?'DIF de la carretera Huixquilucan–San Ramón':v==='uris'?'CDC San Fernando, en la Av. San Fernando':sd.n;S.ovData={pics:'🚐',text:`Disculpe, ¿esta combi pasa cerca del ${dest}?`,sub:`Voy a: ${sd.n}. ¿Me avisa dónde bajarme, por favor?`};S.rot=false;S.ov='full';renderOv();speak(S.ovData.text+' '+S.ovData.sub);break}
+    case 'col':setCol(+v);toast('🏠 Colonia: '+COLONIAS[S.col].n);break;
+    case 'colChange':S.col=null;{const st=$('#screen').scrollTop;render();$('#screen').scrollTop=st}{const c=$('.colpick');if(c)c.scrollIntoView({block:'nearest',behavior:'smooth'})}break;
     case 'openSaved':{const x=S.saved.find(x=>x.folio===el.dataset.folio);openFicha(x.id,{para:x.para,sede:x.sede,folio:x.folio});break}
     case 'wipe':if(el.dataset.sure){S.saved=[];persist();render();toast('Fichas borradas de este dispositivo')}else{el.dataset.sure='1';el.textContent='⚠️ Toca otra vez para borrar todo';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='🗑️ Borrar todas las fichas de este dispositivo'}},4000)}break;
     case 'copy':navigator.clipboard.writeText(fichaText().replace(/\*/g,'')).then(()=>toast('Ficha copiada. Pégala en WhatsApp o en un correo 📋'),()=>toast('No se pudo copiar en este navegador'));break;
     case 'net':S.offline=!S.offline;if(!S.offline){const n=S.saved.filter(x=>!x.sync).length;S.saved.forEach(x=>x.sync=true);persist();if(n)toast(`📶 Con señal: ${n} ficha${n>1?'s':''} enviada${n>1?'s':''}`)}render();break;
   }
 });
-document.addEventListener('change',e=>{if(e.target.matches('[data-act="zona"]')){S.zona=e.target.value;toast('Zona de la visita: '+SEDES[S.zona].z)}});
+document.addEventListener('change',e=>{if(e.target.matches('[data-act="zona"]')){setCol(e.target.value===''?null:+e.target.value);if(S.col!=null)toast('Colonia de la visita: '+COLONIAS[S.col].n)}});
 document.addEventListener('keydown',e=>{S.lastAct=Date.now();if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();runQuery(e.target.value)}});
-document.addEventListener('input',e=>{if(e.target.id==='q')S.query=e.target.value});
+document.addEventListener('input',e=>{if(e.target.id==='q')S.query=e.target.value;});
+function setCol(i){S.col=i;if(S.f&&!S.f.pick&&i!=null)S.f.sede=nearest(SV[S.f.id]);if(S.screen==='ficha'){const st=$('#screen').scrollTop;render();$('#screen').scrollTop=st}else renderPromo()}
 document.addEventListener('pointerdown',()=>{S.lastAct=Date.now()});
 
 /* Kiosco: borrado automático por inactividad (privacidad) */
